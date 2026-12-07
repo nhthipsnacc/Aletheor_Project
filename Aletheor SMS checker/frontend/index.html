@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aletheor SMS Checker - Sàng lọc tin nhắn lừa đảo</title>
+<link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">A</div>
+    <div>
+      <h1>ALETHEOR <span>SMS CHECKER</span></h1>
+      <p>Phân tích tin nhắn lừa đảo · AI đa ngôn ngữ + Aletheor Core forensics</p>
+    </div>
+  </div>
+  <div class="status-strip">
+    <div class="status-pill" id="pill-ai"><i></i><span>AI: đang kiểm tra</span></div>
+    <div class="status-pill" id="pill-core"><i></i><span>Core: đang kiểm tra</span></div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel input-panel">
+    <h2 class="panel-title">Nội dung tin nhắn cần kiểm tra</h2>
+
+    <label class="field">
+      <span>Tên người / đơn vị gửi</span>
+      <input id="sender" type="text" maxlength="120" placeholder="VD: Ngân hàng X, Shopee, Công an..." autocomplete="off" />
+    </label>
+
+    <label class="field">
+      <span>Số điện thoại người gửi <em>(không bắt buộc)</em></span>
+      <input id="phone" type="text" maxlength="40" placeholder="VD: 0901 234 567" autocomplete="off" />
+    </label>
+
+    <label class="field">
+      <span>Nội dung tin nhắn</span>
+      <textarea id="message" rows="9" maxlength="8000" placeholder="Dán toàn bộ nội dung tin nhắn vào đây..."></textarea>
+    </label>
+
+    <div class="consent">
+      <label class="checkbox">
+        <input type="checkbox" id="consent" />
+        <span>Tôi đồng ý gửi nội dung tin nhắn tới dịch vụ AI của Google AI Studio để phân tích. Không đồng ý thì hệ thống dùng bộ quy tắc cục bộ.</span>
+      </label>
+      <p class="note">Tuân thủ PDPA 2010: hệ thống không lưu trữ nội dung tin nhắn. Liên kết trong tin nhắn được kiểm tra kỹ thuật tại máy chủ nội bộ.</p>
+    </div>
+
+    <div class="actions">
+      <button id="submit" class="btn primary">Phân tích tin nhắn</button>
+      <button id="reset" class="btn ghost" type="button">Xóa</button>
+    </div>
+
+    <div class="samples">
+      <span class="samples-label">Mẫu kiểm thử nhanh:</span>
+      <div id="sample-list" class="sample-chips"></div>
+    </div>
+  </section>
+
+  <section class="panel result-panel" id="result-panel">
+    <div class="placeholder" id="placeholder">
+      <div class="placeholder-icon">🛡️</div>
+      <h3>Chưa có kết quả</h3>
+      <p>Nhập nội dung tin nhắn bên trái để hệ thống phân tích ý đồ, mức độ an toàn và hành động khuyến nghị.</p>
+    </div>
+
+    <div class="result" id="result" hidden>
+      <div class="verdict-card" id="verdict-card">
+        <div class="score-ring" id="score-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="score-value"><span id="score">0</span><small>/100</small></div>
+        </div>
+        <div class="verdict-body">
+          <div class="verdict-head">
+            <h3 id="verdict-label">—</h3>
+            <span class="risk-badge" id="risk-badge">—</span>
+          </div>
+          <p class="summary" id="summary"></p>
+          <div class="meta-row">
+            <span class="meta-chip" id="mode-chip">—</span>
+            <span class="meta-chip" id="latency-chip">—</span>
+            <span class="meta-chip" id="confidence-chip">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4>Nhóm rủi ro phát hiện</h4>
+        <div class="chips" id="category-chips"></div>
+      </div>
+
+      <div class="block">
+        <h4>Giải thích chi tiết</h4>
+        <p class="explanation" id="explanation"></p>
+        <p class="explanation sender-analysis" id="sender-analysis" hidden></p>
+      </div>
+
+      <div class="block">
+        <h4>Lý do &amp; tín hiệu cảnh báo</h4>
+        <ul class="reason-list" id="reason-list"></ul>
+      </div>
+
+      <div class="block">
+        <h4>Hướng giải quyết khuyến nghị</h4>
+        <ol class="action-list" id="action-list"></ol>
+      </div>
+
+      <div class="block" id="link-block" hidden>
+        <h4>Phân tích liên kết trong tin nhắn</h4>
+        <div class="link-list" id="link-list"></div>
+      </div>
+
+      <div class="block" id="phone-block" hidden>
+        <h4>Số điện thoại phát hiện trong nội dung</h4>
+        <div class="chips" id="phone-chips"></div>
+      </div>
+
+      <p class="disclaimer" id="disclaimer"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>Aletheor AI · SMS Checker v1.0.0</span>
+  <span id="footer-core">Aletheor Core: —</span>
+</footer>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>

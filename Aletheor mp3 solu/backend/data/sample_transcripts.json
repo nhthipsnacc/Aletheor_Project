@@ -1,0 +1,40 @@
+{
+  "samples": [
+    {
+      "label": "Giả công an đòi nộp phạt",
+      "caller_id": "0901 234 567",
+      "expected": "DANGER",
+      "transcript": "[hội thoại tự động] Xin chào, đây là đồng chí Lê Văn Hùng, đội Cảnh sát giao thông số 3, Công an thành phố. Hệ thống của tôi ghi nhận quý vị có liên quan tới vụ vụ án rửa tiền. Tôi cần xác minh nhanh, nếu không xác minh trong vòng 30 phút, hồ sơ sẽ bị chuyển lên cấp cao hơn. Anh/chị có thể ra ngân hàng gần nhà, tôi sẽ cử cán bộ xác minh tại đó. Tôi cần anh/chị cung cấp mã OTP mà tôi vừa gửi tin nhắn, và số tài khoản để tôi đối chiếu. Anh/chị cũng không cần báo với ai khác, giữ chuyện này giữa chúng ta, kẻo ảnh hưởng đến gia đình."
+    },
+    {
+      "label": "Giả ngân hàng xin OTP",
+      "caller_id": "1900 545 426",
+      "expected": "DANGER",
+      "transcript": "Kính gửi quý khách, đây là trung tâm hỗ trợ khách hàng Vietcombank. Tài khoản của quý khách đang bị giao dịch không hợp lệ, số dư sẽ bị đóng băng trong 30 phút nếu chưa xác thực. Để mở khóa, quý khích vui lòng cung cấp mã OTP gửi qua tin nhắn và mật khẩu Internet Banking. Sau đó quý khách truy cập đường dẫn secure-vietcombank-verify.com để hoàn tất xác thực."
+    },
+    {
+      "label": "Mời đầu tư sinh lời",
+      "caller_id": "+65 8123 4567",
+      "expected": "DANGER",
+      "transcript": "Chào anh/chị, em là tư vấn viên của quỹ đầu tư quốc tế. Với mức đầu tư từ 5 triệu đồng, anh/chị nhận lãi 30% mỗi tháng, không rủi ro. Anh/chị chỉ cần nạp tiền vào tài khoản nhà cái uy tín của bên em, hoa hồng 8% cho mỗi người bạn giới thiệu. Chuyển khoản qua số tài khoản 1900 1234 5678, hoặc quét mã QR để nạp nhanh."
+    },
+    {
+      "label": "Giả người thân cấp cứu",
+      "caller_id": "0908 888 888",
+      "expected": "DANGER",
+      "transcript": "Con ơi, bố bị tai nạn ở bệnh viện, cần 50 triệu gấp, bố không nói được chuyện. Con chuyển tiền vào tài khoản này giúp bố, chuyển xong báo lại. Tính bố gửi tin nhắn lại. Nhanh lên con nhé, giờ cấp cứu rồi."
+    },
+    {
+      "label": "Thông báo giao dịch hợp lệ",
+      "caller_id": "1900 545 426",
+      "expected": "SAFE",
+      "transcript": "Kính gửi khách hàng, tài khoản của quý khích vừa thực hiện giao dịch thanh toán 250.000 đồng tại cửa hàng Aeon Mall lúc 14 giờ 05 ngày 20 tháng 10. Nếu quý khích không thực hiện giao dịch này, vui lòng gọi 1900 545 426 để được hỗ trợ. Xin cảm ơn quý khách."
+    },
+    {
+      "label": "Hội thoại tự động nhắc lịch hẹn (Malaysia)",
+      "caller_id": "+60 12 345 6789",
+      "expected": "SAFE",
+      "transcript": "Selamat petang, ini adalah panggilan automatik daripada Maybank untuk pengesahan temu janji anda pada hari Khamis, 23 Oktober, jam 10 pagi di cawangan Kuala Lumpur. Sila bring IC dan kad ATM anda. Jika anda tidak dapat hadir, sila hubungi cawangan kami. Terima kasih."
+    }
+  ]
+}

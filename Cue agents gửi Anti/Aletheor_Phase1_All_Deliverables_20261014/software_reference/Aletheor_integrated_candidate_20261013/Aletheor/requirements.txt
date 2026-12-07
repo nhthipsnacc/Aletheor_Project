@@ -1,0 +1,17 @@
+# Runtime backend (Python 3.10–3.12, Windows x64/Linux x64)
+fastapi==0.115.12
+uvicorn[standard]==0.34.0
+pydantic==2.10.6
+python-multipart==0.0.20
+python-dotenv==1.0.1
+requests==2.32.3
+dnspython==2.7.0
+python-whois==0.9.5
+opencv-python-headless==4.11.0.86
+Pillow==11.1.0
+qrcode[pil]==8.0
+
+# Audio CPU transcription; model files download on first audio request (tiny, int8).
+faster-whisper==1.1.1
+
+# Gemini uses Python's standard-library HTTPS client; no SDK is needed.

@@ -1,0 +1,52 @@
+{
+  "samples": [
+    {
+      "label": "Thông báo giao dịch hợp lệ",
+      "sender_name": "Vietcombank",
+      "phone_number": "1900-5454",
+      "message": "GD 150.000 VND tuyen dich 0123 4567 8901 luc 14:05 20/10. So du TK: 5.250.000 VND. Quay so 1900 5454 neu can tro giup."
+    },
+    {
+      "label": "Xác nhận đơn hàng Shopee",
+      "sender_name": "Shopee",
+      "phone_number": "",
+      "message": "Don hang #SP2024108 da duoc dat thanh cong. Ban co 30 phut de thanh toan COD 150.000 VND. Khong phai nhan tin cham soc khach hang."
+    },
+    {
+      "label": "Giả mạo ngân hàng - đòi OTP",
+      "sender_name": "Vietcombank CSKH",
+      "phone_number": "0901234567",
+      "message": "Khanh cap! Tai khoan cua quy vi bi tam dung. Vui long xac thuc OTP va mat khau trong 30 phut tai https://vietcombank-secure.example.com/verify de tranh bi khoa. Lien he 1900-5454 ngay."
+    },
+    {
+      "label": "Bảo lãnh thu hồi tài sản giả",
+      "sender_name": "Công an nhân dân",
+      "phone_number": "+84901234567",
+      "message": "THONG BAO: Quy vi bi toi pham toi pham gia ho so doi 19. Tran phi phat 2.000.000 VND. So tai khoan 0123456789 ngan hang ABB. Vui long nhap tien truoc 17h de tranh bi tam giam."
+    },
+    {
+      "label": "Cá cược trực tuyến",
+      "sender_name": "BET888",
+      "phone_number": "",
+      "message": "Chao ban! Nhan vien moi duoc thuong 200k, nang tien nhanh 1-3 phut. Vao nha cai https://bet888.example.com de nhan khuyen mai. Hoi lai thuong keo moi ngay."
+    },
+    {
+      "label": "Việc làm online - giật đơn",
+      "sender_name": "Shopee Support",
+      "phone_number": "0987654321",
+      "message": "Cong viec online lam hang nhom: dat don Shopee, hoa hong 35% moi don, lam 100 don moi nhan 5 trieu. Lien he Zalo 0901.234.567 de nhan cong viec ngay hom nay."
+    },
+    {
+      "label": "Link rút gọn che giấu đích",
+      "sender_name": "Shipper VN",
+      "phone_number": "",
+      "message": "Ban co 1 don hang chua nhan. Vui long xac nhan dia chi tai http://bit.ly/3xY9k2 de tranh bi hoan giao hang 24 gio."
+    },
+    {
+      "label": "Yêu cầu cài ứng dụng độc hại",
+      "sender_name": "Dich vu hanh chinh",
+      "phone_number": "0912345678",
+      "message": "Quy vi co qua 01 thong bao vi pham. Vui long tai ban cai dich vu chinh hang tai https://chinhphu-dichvu.example.com/app de lam thu tuc. Nhanh nhat trong 24 gio."
+    }
+  ]
+}

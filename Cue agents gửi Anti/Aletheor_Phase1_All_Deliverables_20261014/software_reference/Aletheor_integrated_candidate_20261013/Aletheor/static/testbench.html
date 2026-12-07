@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0f19">
+  <title>Aletheor AI — Simulation Testbench</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{ink:'#0b0f19',panel:'#111827',line:'#223047',cyan:'#42d9f5',mint:'#37e0a1'}}}}</script>
+  <style>
+    :root{color-scheme:dark}
+    body{background:radial-gradient(ellipse at 10% 0%,#10243a 0%,#0b0f19 48%,#090d15 100%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    .grid-bg{background-image:linear-gradient(#16223555 1px,transparent 1px),linear-gradient(90deg,#16223555 1px,transparent 1px);background-size:34px 34px}
+    .glass{background:linear-gradient(145deg,#111b2bcc,#0e1521f2);border:1px solid #26374d;box-shadow:0 18px 70px #0005}
+    .glow{box-shadow:0 0 20px #42d9f51c}
+    .tab-btn[aria-selected=true]{background:#153146;color:#75e7f6;border-color:#42d9f5}
+    .tab-panel{display:none}
+    .tab-panel.active:not([hidden]){display:block}
+    .tab-panel[hidden]{display:none!important}
+    .meter{height:8px;background:#1b293b;border-radius:99px;overflow:hidden}
+    .meter>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#fb7185,#facc15,#34d399);transition:width .7s}
+    .dropzone.drag{border-color:#42d9f5;background:#122638}
+    .flag{border-left:3px solid}
+    .soft-scroll{scrollbar-color:#31445b #0d1420;scrollbar-width:thin}
+    button:disabled{opacity:.5;cursor:wait}
+    :focus-visible{outline:3px solid #42d9f5;outline-offset:3px}
+  </style>
+</head>
+<body class="min-h-screen text-slate-200 grid-bg">
+  <header class="sticky top-0 z-20 border-b border-slate-800/90 bg-[#0b0f19]/90 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan/50 bg-cyan/10 text-cyan font-black">A</div>
+        <div><div class="font-semibold tracking-[.18em] text-white">ALETHEOR <span class="text-cyan">AI</span></div><div class="text-[10px] tracking-[.22em] text-slate-500">DIGITAL TRUST LAB · SIMULATION</div></div>
+      </div>
+      <div class="flex items-center gap-2 text-xs"><span id="apiDot" aria-hidden="true" class="h-2 w-2 rounded-full bg-amber-400"></span><span id="apiState" role="status" aria-live="polite" aria-atomic="true" class="text-slate-400">đang kiểm tra API</span><a href="/docs" class="ml-3 rounded-lg border border-slate-700 px-3 py-2 text-slate-300 hover:border-cyan/60 hover:text-cyan">API Docs</a></div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <section class="mb-7 grid gap-5 lg:grid-cols-[1.35fr_.65fr]">
+      <div>
+        <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-mint/25 bg-mint/5 px-3 py-1 text-xs text-mint"><span aria-hidden="true" class="h-1.5 w-1.5 animate-pulse rounded-full bg-mint"></span> PHÒNG THÍ NGHIỆM THẨM ĐỊNH</div>
+        <h1 class="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Sự thật, có <span class="text-cyan">bằng chứng.</span></h1>
+        <p class="mt-3 max-w-2xl leading-7 text-slate-400">Kiểm tra dấu hiệu rủi ro trên URL, tin nhắn, mã QR và bản ghi âm. Kết quả là sàng lọc có giải thích, không thay thế xác minh qua kênh chính thức.</p>
+      </div>
+      <aside class="glass rounded-2xl p-4" aria-labelledby="scoreHeading">
+        <div class="flex items-center justify-between"><span id="scoreHeading" class="text-xs uppercase tracking-[.18em] text-slate-400">Điểm tín nhiệm</span><span class="text-xs text-slate-500">0—100 · không phải xác suất</span></div>
+        <div class="mt-3 flex items-end gap-3"><strong id="heroScore" class="text-5xl font-semibold text-slate-600">—</strong><span id="heroVerdict" class="mb-1 rounded-full border border-slate-700 px-2.5 py-1 text-xs text-slate-400">CHƯA CÓ PHÂN TÍCH</span></div>
+        <div id="heroMeter" class="meter mt-4" role="meter" aria-label="Điểm tín nhiệm, không phải xác suất an toàn" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i style="width:0"></i></div>
+        <p id="heroSummary" class="mt-3 text-sm text-slate-400">Chọn một kênh kiểm tra để bắt đầu.</p>
+        <p class="mt-3 border-t border-slate-800 pt-3 text-xs leading-5 text-amber-100/70">Điểm là tín hiệu theo bằng chứng được đo, không phải xác suất. “SAFE” không bảo đảm an toàn; thiếu dữ liệu nghĩa là chưa thể kết luận an toàn.</p>
+        <span id="resultStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+      </aside>
+    </section>
+
+    <section class="grid gap-5 xl:grid-cols-[minmax(0,1fr)_370px]">
+      <div class="glass glow min-w-0 rounded-2xl p-4 sm:p-5">
+        <div id="inspectionTabs" role="tablist" aria-label="Kênh thẩm định" class="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <button id="tab-url" type="button" class="tab-btn rounded-xl border border-slate-700 px-3 py-3 text-sm text-slate-400 transition hover:text-white" role="tab" aria-selected="true" aria-controls="panel-url" tabindex="0" data-tab="url">01 · WEB / URL</button>
+          <button id="tab-text" type="button" class="tab-btn rounded-xl border border-slate-700 px-3 py-3 text-sm text-slate-400 transition hover:text-white" role="tab" aria-selected="false" aria-controls="panel-text" tabindex="-1" data-tab="text">02 · SMS / CHAT</button>
+          <button id="tab-qr" type="button" class="tab-btn rounded-xl border border-slate-700 px-3 py-3 text-sm text-slate-400 transition hover:text-white" role="tab" aria-selected="false" aria-controls="panel-qr" tabindex="-1" data-tab="qr">03 · QR / VIETQR</button>
+          <button id="tab-audio" type="button" class="tab-btn rounded-xl border border-slate-700 px-3 py-3 text-sm text-slate-400 transition hover:text-white" role="tab" aria-selected="false" aria-controls="panel-audio" tabindex="-1" data-tab="audio">04 · CUỘC GỌI</button>
+        </div>
+
+        <div id="panel-url" class="tab-panel active" role="tabpanel" aria-labelledby="tab-url" tabindex="0">
+          <div class="mb-4"><h2 class="text-lg font-semibold text-white">Thẩm định URL</h2><p class="mt-1 text-sm text-slate-400">Chỉ phân tích cú pháp và so khớp chuỗi URL; không tra cứu DNS/WHOIS, không bắt tay TLS, không mở URL hay gửi request tới hostname. Đích chưa xác minh.</p></div>
+          <label for="urlInput" class="sr-only">URL cần phân tích</label>
+          <div class="flex flex-col gap-2 sm:flex-row"><input id="urlInput" type="url" placeholder="https://example.com" class="min-w-0 flex-1 rounded-xl border border-slate-700 bg-[#0a111c] px-4 py-3 outline-none placeholder:text-slate-600 focus:border-cyan"><button id="urlRun" type="button" class="rounded-xl bg-cyan px-5 py-3 font-semibold text-[#07121b] hover:bg-cyan/80">Phân tích URL</button></div>
+          <div id="urlSamples" class="mt-3 flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="panel-text" class="tab-panel" role="tabpanel" aria-labelledby="tab-text" tabindex="0" hidden>
+          <div class="mb-4"><h2 class="text-lg font-semibold text-white">Phân tích SMS &amp; Chat</h2><p class="mt-1 text-sm text-slate-400">Quét từ khóa gây sức ép, mạo danh, dụ tiền và đánh cắp thông tin.</p></div>
+          <label for="textInput" class="sr-only">Nội dung tin nhắn cần kiểm tra</label>
+          <textarea id="textInput" rows="7" maxlength="20000" placeholder="Dán nội dung tin nhắn cần kiểm tra…" class="w-full rounded-xl border border-slate-700 bg-[#0a111c] p-4 leading-6 outline-none placeholder:text-slate-600 focus:border-cyan"></textarea>
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-3"><div id="textSamples" class="flex flex-wrap gap-2"></div><button id="textRun" type="button" class="rounded-xl bg-cyan px-5 py-3 font-semibold text-[#07121b] hover:bg-cyan/80">Phân tích nội dung</button></div>
+          <label for="geminiOptIn" class="mt-3 flex cursor-pointer gap-3 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 text-xs leading-5 text-amber-100/80"><input id="geminiOptIn" type="checkbox" class="mt-1 accent-cyan"><span id="geminiCopy">Tùy chọn, chỉ áp dụng cho lần phân tích văn bản này: nếu tick và máy chủ đồng thời bật Gemini cùng có API key, tối đa 5.000 ký tự đầu được gửi tới endpoint Google Gemini cố định qua HTTPS (request không theo redirect và đặt store=false). Bỏ chọn thì không gửi. Điểm/cảnh báo vẫn do luật sàng lọc quyết định; API hiện chỉ trả trạng thái Gemini, không hiển thị phần bình luận Gemini.</span></label>
+          <p id="geminiServerStatus" class="mt-2 text-[11px] leading-5 text-slate-500">Đang kiểm tra cấu hình Gemini của máy chủ…</p>
+        </div>
+
+        <div id="panel-qr" class="tab-panel" role="tabpanel" aria-labelledby="tab-qr" tabindex="0" hidden>
+          <div class="mb-4"><h2 class="text-lg font-semibold text-white">Giải mã QR / VietQR</h2><p class="mt-1 text-sm text-slate-400">Ảnh được giải mã tại máy chủ; URL trong mã chỉ được phân tích như chuỗi, không tự mở. Không thực hiện thanh toán.</p></div>
+          <button id="dropzone" type="button" aria-describedby="qrDropHint" class="dropzone flex min-h-48 w-full cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-slate-600 bg-[#0a111c]/70 p-6 text-center transition hover:border-cyan/70">
+            <span aria-hidden="true" class="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-cyan/30 bg-cyan/10 text-2xl text-cyan">▦</span>
+            <span class="font-medium text-slate-200">Thả ảnh QR vào đây</span>
+            <span id="qrDropHint" class="mt-1 text-sm text-slate-400">Hoặc nhấn Enter/Space hay bấm để chọn PNG/JPEG · tối đa 12 MB</span>
+          </button>
+          <input id="qrFile" type="file" accept="image/png,image/jpeg" class="hidden" tabindex="-1" aria-hidden="true">
+          <div class="mt-3 flex items-center justify-between"><span id="qrFileName" class="truncate pr-4 text-sm text-slate-400" aria-live="polite">Chưa chọn tệp</span><div class="flex gap-2"><button id="qrSample" type="button" class="rounded-xl border border-slate-700 px-3 py-2 text-sm text-slate-300 hover:border-cyan/50">Tải QR mô phỏng</button><button id="qrRun" type="button" class="rounded-xl bg-cyan px-5 py-2.5 font-semibold text-[#07121b] hover:bg-cyan/80">Giải mã &amp; kiểm tra</button></div></div>
+        </div>
+
+        <div id="panel-audio" class="tab-panel" role="tabpanel" aria-labelledby="tab-audio" tabindex="0" hidden>
+          <div class="mb-4"><h2 class="text-lg font-semibold text-white">Phân tích ghi âm cuộc gọi</h2><p class="mt-1 text-sm text-slate-400">Whisper tiny · CPU int8. Lần đầu có thể cần tải model (~75 MB).</p></div>
+          <div class="rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 text-sm text-amber-100/80">Chỉ tải bản ghi bạn có quyền xử lý. Tệp tạm được xóa sau khi worker kết thúc; transcript và kết quả được lưu trong SQLite của backend theo chính sách lưu trữ.</div>
+          <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end"><div class="min-w-0 flex-1"><label for="audioFile" class="mb-2 block text-sm font-medium text-slate-300">Tệp ghi âm (MP3, WAV, M4A, OGG, FLAC hoặc WebM)</label><input id="audioFile" type="file" accept=".mp3,.wav,.m4a,.ogg,.flac,.webm" aria-describedby="audioAcceptHint" class="block w-full text-sm text-slate-400 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-700 file:px-3 file:py-2 file:text-slate-100"><span id="audioAcceptHint" class="mt-1 block text-xs text-slate-500">Tối đa 12 MB và 120 giây; chỉ các phần mở rộng được liệt kê.</span></div><button id="audioRun" type="button" class="shrink-0 rounded-xl bg-cyan px-5 py-3 font-semibold text-[#07121b] hover:bg-cyan/80">Bóc tách &amp; phân tích</button></div>
+          <div id="audioProgress" class="mt-4 hidden rounded-xl border border-slate-700 bg-[#0a111c] p-4 text-sm text-cyan"><span aria-hidden="true" class="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-cyan"></span><span id="audioProgressText" role="status" aria-live="polite" aria-atomic="true">Đang tải tệp…</span><div class="mt-1 text-xs text-slate-500">Transcript và mốc thời gian sẽ xuất hiện lần lượt khi Whisper xử lý từng đoạn.</div><div id="transcriptBox" class="mt-3 hidden max-h-52 overflow-auto border-t border-slate-700 pt-3 text-xs leading-6 text-slate-300"></div></div>
+          <p id="privacyNotice" class="mt-3 text-[11px] leading-5 text-slate-500">Lịch sử và transcript được lưu trong SQLite của backend; thời hạn lưu theo cấu hình máy chủ. Có thể xóa qua API /api/v1/history. Tệp audio tạm được xóa khi worker kết thúc.</p>
+        </div>
+        <div id="inlineError" class="mt-4 hidden rounded-xl border border-rose-500/30 bg-rose-500/5 p-3 text-sm text-rose-300" role="alert" aria-live="assertive" aria-atomic="true"></div>
+      </div>
+
+      <aside class="glass rounded-2xl p-4 sm:p-5" aria-labelledby="evidenceHeading">
+        <div class="flex items-center justify-between"><div><div class="text-xs uppercase tracking-[.18em] text-slate-400">Aletheor XAI</div><h2 id="evidenceHeading" class="mt-1 font-semibold text-white">Phân rã bằng chứng</h2></div><span id="flagCount" class="rounded-full border border-slate-700 px-2 py-1 text-xs text-slate-400">0 cảnh báo</span></div>
+        <div id="flags" class="soft-scroll mt-4 max-h-[390px] space-y-2 overflow-auto" aria-live="polite"><div class="rounded-xl border border-slate-800 bg-[#0b121d] p-4 text-sm leading-6 text-slate-400">Chưa có cảnh báo. Kết quả phân tích sẽ hiển thị lý do và bằng chứng tại đây.</div></div>
+        <div class="mt-5 border-t border-slate-800 pt-4"><div class="mb-3 flex items-center justify-between"><h3 class="text-sm font-medium text-slate-300">Radar metrics</h3><span class="text-[10px] text-slate-400">0—100 · điểm theo trục</span></div><div id="metrics" class="space-y-3"></div></div>
+      </aside>
+    </section>
+
+    <section class="glass mt-5 rounded-2xl p-4 sm:p-5" aria-labelledby="signalHeading">
+      <div class="mb-3"><h2 id="signalHeading" class="font-semibold text-white">Signal states &amp; coverage</h2><p class="mt-1 text-xs leading-5 text-slate-400">OBSERVED_RISK = có cảnh báo; CHECKED_CLEAR = đã kiểm tra trong phạm vi hẹp nhưng không có flag; UNKNOWN = thiếu evidence/lỗi/chưa đo; NOT_APPLICABLE = backend khai báo không áp dụng. CHECKED_CLEAR không đồng nghĩa an toàn.</p></div>
+      <div id="overallSignal" class="mb-3 inline-flex rounded-full border border-slate-700 px-3 py-2 text-sm font-semibold text-slate-200" role="status" aria-live="polite" aria-atomic="true">UNKNOWN</div>
+      <p id="signalContractNote" class="mb-3 text-xs leading-5 text-amber-100/70">Trạng thái/lý do lấy trực tiếp từ evidence.signals theo signal key; coverage lấy từ evidence.coverage. Thiếu status được hiển thị UNKNOWN, không suy CHECKED_CLEAR từ coverage. red_flags luôn được giữ riêng.</p>
+      <div id="coverageSummary" class="mb-3 rounded-xl border border-slate-800 bg-[#0b121d] p-3 text-xs leading-5 text-slate-300">Coverage sẽ hiển thị sau khi phân tích.</div>
+      <div id="axisSignals" class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <section class="glass mt-5 rounded-2xl p-4 sm:p-5" aria-labelledby="evidenceDetailHeading">
+      <div class="mb-3"><h2 id="evidenceDetailHeading" class="font-semibold text-white">Evidence chi tiết</h2><p class="text-xs leading-5 text-slate-400">URL/QR được hiển thị dưới dạng văn bản, không tạo liên kết có thể bấm và không tự mở đích.</p></div>
+      <div id="evidenceOutput" class="space-y-2"><p class="text-sm text-slate-500">Evidence sẽ xuất hiện sau khi phân tích.</p></div>
+    </section>
+
+    <section class="glass mt-5 rounded-2xl p-4 sm:p-5" aria-labelledby="rawJsonHeading">
+      <div class="mb-3 flex items-center justify-between gap-2"><div><h2 id="rawJsonHeading" class="font-semibold text-white">Raw JSON</h2><p class="text-xs text-slate-400">Payload kết quả để tích hợp frontend.</p></div><button id="copyJson" type="button" class="rounded-lg border border-slate-700 px-3 py-2 text-xs text-slate-300 hover:border-cyan/50">Sao chép</button></div>
+      <pre id="jsonOutput" tabindex="0" class="soft-scroll max-h-72 overflow-auto rounded-xl border border-slate-800 bg-[#080d15] p-4 text-xs leading-5 text-cyan/80">// Chờ kết quả phân tích…</pre>
+    </section>
+    <footer class="mt-6 flex flex-col justify-between gap-2 border-t border-slate-800 py-4 text-xs text-slate-400 sm:flex-row"><span>ALETHEOR AI · Simulation Testbench · URL/QR string-only</span><span>Trust Score chỉ là tín hiệu hỗ trợ; hãy xác minh qua kênh chính thức.</span><span>Giao diện tải Tailwind CSS từ CDN, cần Internet để áp dụng style; không có nghĩa toàn ứng dụng zero-egress.</span></footer>
+  </main>
+
+  <script>
+    const $=selector=>document.querySelector(selector);
+    const $$=selector=>[...document.querySelectorAll(selector)];
+    let samples={},selectedQR=null,lastJson='',requestSeq=0,activeController=null,activeButton=null;
+
+    function setBusy(button,busy){
+      if(!button)return;
+      if(busy){if(!button.disabled)button.dataset.label=button.textContent;button.disabled=true;button.textContent='Đang phân tích…'}
+      else{button.disabled=false;button.textContent=button.dataset.label||button.textContent;delete button.dataset.label}
+    }
+    function showError(message){const box=$('#inlineError');box.textContent=message;box.classList.remove('hidden');$('#resultStatus').textContent='Lỗi: '+message}
+    function clearError(){const box=$('#inlineError');box.textContent='';box.classList.add('hidden')}
+    function api(path,options={}){
+      return fetch(path,options).then(async response=>{
+        let data;try{data=await response.json()}catch{data={detail:'Máy chủ trả dữ liệu không hợp lệ.'}}
+        if(!response.ok)throw Error(typeof data.detail==='string'?data.detail:`Yêu cầu thất bại (${response.status})`);
+        return data;
+      });
+    }
+    function esc(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+    function clearResult(message='Chưa có kết quả cho phương thức này.'){
+      lastJson='';$('#jsonOutput').textContent='// '+message;
+      $('#heroScore').textContent='—';$('#heroScore').className='text-5xl font-semibold text-slate-600';
+      $('#heroScore').hidden=false;$('#heroMeter').hidden=false;
+      $('#heroMeter').setAttribute('aria-valuenow','0');$('#heroMeter').firstElementChild.style.width='0';
+      $('#heroVerdict').textContent='CHƯA CÓ PHÂN TÍCH';$('#heroVerdict').className='mb-1 rounded-full border border-slate-700 px-2.5 py-1 text-xs text-slate-400';
+      $('#heroSummary').textContent=message;$('#flagCount').textContent='0 cảnh báo';
+      $('#flags').innerHTML='<div class="rounded-xl border border-slate-800 bg-[#0b121d] p-4 text-sm leading-6 text-slate-400">Chưa có cảnh báo. Kết quả phân tích sẽ hiển thị lý do và bằng chứng tại đây.</div>';
+      $('#metrics').replaceChildren();$('#evidenceOutput').innerHTML='<p class="text-sm text-slate-500">Evidence sẽ xuất hiện sau khi phân tích.</p>';
+      $('#audioProgress').classList.add('hidden');$('#audioProgressText').textContent='';$('#transcriptBox').replaceChildren();$('#transcriptBox').classList.add('hidden');
+      $('#overallSignal').textContent='UNKNOWN';$('#overallSignal').className='mb-3 inline-flex rounded-full border border-slate-700 px-3 py-2 text-sm font-semibold text-slate-200';
+      $('#signalContractNote').textContent='Trạng thái/lý do lấy trực tiếp từ evidence.signals theo signal key; coverage lấy từ evidence.coverage. Thiếu status được hiển thị UNKNOWN, không suy CHECKED_CLEAR từ coverage. red_flags luôn được giữ riêng.';
+      $('#coverageSummary').textContent='Coverage sẽ hiển thị sau khi phân tích.';$('#axisSignals').replaceChildren();
+      $('#resultStatus').textContent=message;
+    }
+    function cancelCurrent(){
+      requestSeq++;
+      if(activeController){activeController.abort();activeController=null}
+      if(activeButton){setBusy(activeButton,false);activeButton=null}
+    }
+    function resetForModeChange(message){cancelCurrent();clearError();clearResult(message)}
+    function axisLabel(axis){return ({domain_age:'Tuổi tên miền',infrastructure:'Hạ tầng',code_behavior:'Hành vi mã',social_engineering:'Thao túng xã hội',community_trust:'Tín nhiệm cộng đồng'})[axis]||String(axis).replaceAll('_',' ')}
+    function fieldLabel(key){return ({input_url:'URL đầu vào',hostname:'Hostname',ascii_hostname:'Hostname ASCII/Punycode',scheme:'Scheme',explicit_port:'Cổng khai báo',network_requests:'Request mạng tới đích kiểm tra',registration:'WHOIS/đăng ký tên miền (không tra cứu)',creation_date:'Ngày tạo',age_days:'Tuổi tên miền (ngày)',available:'Có dữ liệu',dns:'DNS (không tra cứu)',records:'Bản ghi',tls:'TLS (không kiểm tra)',status:'Trạng thái',code_behavior_note:'Phạm vi hành vi mã',scope_note:'Phạm vi kiểm tra',coverage:'Độ bao phủ evidence',required_axes:'Các trục bắt buộc',measured_axes:'Các trục đã đo',missing_axes:'Các trục chưa đo',errors:'Lỗi/trục chưa khả dụng',qr:'QR đã giải mã',payload:'Payload QR',payload_type:'Loại payload',vietqr:'Thông tin VietQR',bank_bin:'Mã BIN ngân hàng',bank_name:'Ngân hàng nhận diện',account_or_alias:'Số tài khoản/alias',amount:'Số tiền',currency:'Loại tiền',country:'Quốc gia',merchant_name:'Tên người nhận',description:'Nội dung chuyển khoản',url_inspection:'Phân tích URL trong QR',safety_note:'Lưu ý an toàn',payment_warning:'Cảnh báo thanh toán',disclaimer:'Tuyên bố giới hạn',gemini_requested:'Đã yêu cầu Gemini',gemini_used:'API xác nhận đã dùng Gemini',gemini_notice:'Thông báo Gemini',analysis_mode:'Chế độ phân tích',matched_rules:'Quy tắc khớp',transcription:'Transcript',network_requests:'Request mạng'})[key]||String(key).replaceAll('_',' ')}
+    function valueText(key,value){
+      if(value===null||value===undefined)return 'Không có dữ liệu';
+      if(typeof value==='boolean')return value?'Có':'Không';
+      if(Array.isArray(value)&&['measured_axes','required_axes','missing_axes'].includes(key))return value.map(axisLabel).join(', ')||'Không có';
+      return String(value);
+    }
+    function appendEvidenceValue(parent,key,value,depth=0){
+      if(key==='transcription')return;
+      const row=document.createElement('div');row.className='border-l border-slate-700/70 pl-3';
+      const label=document.createElement('div');label.className='text-[11px] font-medium uppercase tracking-wide text-slate-400';label.textContent=fieldLabel(key);row.appendChild(label);
+      if(value&&typeof value==='object'&&depth<5){
+        if(Array.isArray(value)){
+          if(!value.length){const empty=document.createElement('p');empty.className='mt-1 text-xs text-slate-500';empty.textContent='Không có dữ liệu';row.appendChild(empty)}
+          else{const list=document.createElement('div');list.className='mt-2 space-y-2';value.slice(0,200).forEach((item,index)=>appendEvidenceValue(list,String(index+1),item,depth+1));row.appendChild(list)}
+        }else{
+          const nested=document.createElement('div');nested.className='mt-2 space-y-2';
+          Object.entries(value).forEach(([childKey,childValue])=>appendEvidenceValue(nested,childKey,childValue,depth+1));
+          row.appendChild(nested);
+        }
+      }else{
+        const output=document.createElement(['payload','scope_note','code_behavior_note','safety_note','payment_warning','disclaimer','gemini_notice','summary'].includes(key)?'pre':'p');
+        output.className='mt-1 max-h-40 overflow-auto whitespace-pre-wrap break-words text-xs leading-5 text-slate-200';
+        output.textContent=depth>=5&&value&&typeof value==='object'?JSON.stringify(value):valueText(key,value);
+        row.appendChild(output);
+      }
+      parent.appendChild(row);
+    }
+    function renderEvidence(evidence){
+      const root=$('#evidenceOutput');root.replaceChildren();
+      if(!evidence||typeof evidence!=='object'||!Object.keys(evidence).length){const empty=document.createElement('p');empty.className='text-sm text-slate-500';empty.textContent='API không trả evidence chi tiết.';root.appendChild(empty);return}
+      Object.entries(evidence).forEach(([key,value])=>{
+        if(key==='transcription')return;
+        if(value&&typeof value==='object'){
+          const details=document.createElement('details');details.className='rounded-xl border border-slate-800 bg-[#0b121d] p-3';
+          details.open=['qr','url_inspection','coverage','registration','dns','tls','vietqr'].includes(key);
+          const summary=document.createElement('summary');summary.className='cursor-pointer text-sm font-medium text-cyan';summary.textContent=fieldLabel(key);details.appendChild(summary);
+          const content=document.createElement('div');content.className='mt-3 space-y-3';
+          if(Array.isArray(value))value.slice(0,200).forEach((item,index)=>appendEvidenceValue(content,String(index+1),item,0));
+          else Object.entries(value).forEach(([childKey,childValue])=>appendEvidenceValue(content,childKey,childValue,0));
+          root.appendChild(details);details.appendChild(content);
+        }else appendEvidenceValue(root,key,value,0);
+      });
+    }
+    const SIGNAL_STATES=new Set(['OBSERVED_RISK','CHECKED_CLEAR','UNKNOWN','NOT_APPLICABLE']);
+    const SIGNAL_STYLE={OBSERVED_RISK:'border-rose-400/40 bg-rose-400/10 text-rose-200',CHECKED_CLEAR:'border-mint/30 bg-mint/5 text-mint',UNKNOWN:'border-amber-400/30 bg-amber-400/5 text-amber-100',NOT_APPLICABLE:'border-slate-700 bg-slate-800/40 text-slate-300'};
+    const SIGNAL_TO_AXIS={domain_age:'domain_age',tls:'infrastructure',content:'code_behavior',social_engineering:'social_engineering',community_trust:'community_trust'};
+    const SIGNAL_LABEL={domain_age:'Tuổi tên miền',tls:'TLS / vận chuyển',content:'Nội dung',social_engineering:'Thao túng xã hội',community_trust:'Tín nhiệm cộng đồng'};
+    const FLAG_CATEGORY_TO_SIGNALS={transport_security:['tls'],tls:['tls'],infrastructure:['tls'],domain_age:['domain_age'],content:['content'],code_behavior:['content'],social_engineering:['social_engineering'],community_trust:['community_trust'],homograph:['social_engineering'],typosquatting:['social_engineering'],urgency:['social_engineering'],authority_threat:['social_engineering'],credential_theft:['social_engineering'],financial_trap:['social_engineering'],prize_bait:['social_engineering'],investment_bait:['social_engineering'],link_bait:['social_engineering']};
+    function normalizeSignalKey(value){const key=String(value).toLowerCase();return key==='infrastructure'?'tls':key}
+    function normalizeSignal(value){const normalized=String(value&&typeof value==='object'?value.status||'':'').toUpperCase();return SIGNAL_STATES.has(normalized)?normalized:null}
+    function signalLabel(signal){const key=normalizeSignalKey(signal);return SIGNAL_LABEL[key]||key.replaceAll('_',' ')}
+    function coverageLabel(key){return SIGNAL_LABEL[key]||axisLabel(key)}
+    function flagSignals(flag){
+      const signals=new Set();if(!flag||typeof flag!=='object')return signals;
+      const assigned=[flag.signal,flag.axis,flag.metric,flag.dimension,...(Array.isArray(flag.signals)?flag.signals:[]),...(Array.isArray(flag.axes)?flag.axes:[])].filter(value=>value!==null&&value!==undefined).map(value=>String(value).toLowerCase());
+      assigned.forEach(key=>{if(SIGNAL_TO_AXIS[key])signals.add(key);Object.entries(SIGNAL_TO_AXIS).forEach(([signal,axis])=>{if(axis===key)signals.add(signal)})});
+      const category=String(flag.category||'').toLowerCase();(FLAG_CATEGORY_TO_SIGNALS[category]||[]).forEach(signal=>signals.add(signal));
+      return signals;
+    }
+    function signalsFor(data){
+      const evidence=data.evidence&&typeof data.evidence==='object'?data.evidence:{},coverage=evidence.coverage&&typeof evidence.coverage==='object'?evidence.coverage:{};
+      const sourceSignals=evidence.signals&&typeof evidence.signals==='object'&&!Array.isArray(evidence.signals)?evidence.signals:{};
+      const rawSignals={};Object.entries(sourceSignals).forEach(([key,value])=>{const canonical=normalizeSignalKey(key);if(!(canonical in rawSignals)||key===canonical)rawSignals[canonical]=value});
+      const hasRequiredSignals=Array.isArray(coverage.required_signals);
+      const required=hasRequiredSignals?[...new Set(coverage.required_signals.filter(signal=>typeof signal==='string').map(normalizeSignalKey))]:[];
+      const signalKeys=[...new Set([...required,...Object.keys(rawSignals)])];
+      const flags=Array.isArray(data.red_flags)?data.red_flags:[];
+      const flagAssignments=flags.map(flag=>({flag,signals:flagSignals(flag)}));
+      const signalList=signalKeys.map(signal=>{
+        const raw=rawSignals[signal]&&typeof rawSignals[signal]==='object'?rawSignals[signal]:null;
+        const explicit=normalizeSignal(raw),backendState=explicit||'UNKNOWN',linkedFlags=flagAssignments.filter(item=>item.signals.has(signal)).map(item=>item.flag);
+        const state=linkedFlags.length?'OBSERVED_RISK':backendState;
+        const reason=typeof raw?.reason==='string'&&raw.reason.trim()?raw.reason:!raw?'Backend không trả signal này trong evidence.signals.':explicit?'Backend không trả lý do cho signal này.':'Backend trả status không hợp lệ; UI hiển thị UNKNOWN.';
+        return {signal,axis:SIGNAL_TO_AXIS[signal]||null,state,backendState,reason,source:typeof raw?.source==='string'?raw.source:'',confidence:typeof raw?.confidence==='string'?raw.confidence:'',linkedFlags};
+      });
+      let overall;
+      if(flags.length||signalList.some(item=>item.state==='OBSERVED_RISK')||['DANGER','SUSPICIOUS'].includes(data.verdict))overall='OBSERVED_RISK';
+      else if(!hasRequiredSignals||!signalList.length||signalList.some(item=>item.state==='UNKNOWN'))overall='UNKNOWN';
+      else if(signalList.every(item=>item.state==='NOT_APPLICABLE'))overall='NOT_APPLICABLE';
+      else overall='CHECKED_CLEAR';
+      return {signalList,overall,coverage,required,hasRequiredSignals,flags,confidence:evidence.confidence&&typeof evidence.confidence==='object'?evidence.confidence:{}};
+    }
+    function safeVerdictBlocked(apiVerdict,report){
+      const errors=report.coverage.errors&&typeof report.coverage.errors==='object'&&Object.keys(report.coverage.errors).length>0;
+      const invalid=report.coverage.invalid_signals&&typeof report.coverage.invalid_signals==='object'&&Object.keys(report.coverage.invalid_signals).length>0;
+      const unknown=Array.isArray(report.coverage.unknown_signals)&&report.coverage.unknown_signals.length>0;
+      const required=Array.isArray(report.coverage.required_signals)?report.coverage.required_signals.filter(signal=>typeof signal==='string').map(normalizeSignalKey):[];
+      const measured=Array.isArray(report.coverage.measured_signals)?report.coverage.measured_signals.filter(signal=>typeof signal==='string').map(normalizeSignalKey):null;
+      const states=new Map(report.signalList.map(item=>[item.signal,item.state]));
+      const requiredNotClear=!required.length||required.some(signal=>states.get(signal)!=='CHECKED_CLEAR'||(measured!==null&&!measured.includes(signal)));
+      const hasMeasuredEvidence=measured!==null?measured.length>0:report.signalList.some(item=>item.state==='CHECKED_CLEAR');
+      return apiVerdict==='SAFE'&&(!report.hasRequiredSignals||report.coverage.complete!==true||report.confidence.sufficient_for_safe!==true||!report.signalList.length||!hasMeasuredEvidence||requiredNotClear||report.signalList.some(item=>item.state==='UNKNOWN'||item.state==='OBSERVED_RISK')||unknown||errors||invalid||report.flags.length>0);
+    }
+    function verdictDecision(apiVerdict,report,score){
+      const scoreUnavailable=score===null||score===undefined||!Number.isFinite(Number(score));
+      const safeBlocked=safeVerdictBlocked(apiVerdict,report)||(apiVerdict==='SAFE'&&scoreUnavailable);
+      const verdict=safeBlocked?(report.overall==='OBSERVED_RISK'?'SUSPICIOUS':'INSUFFICIENT_DATA'):apiVerdict;
+      return {safeBlocked,verdict,hideScore:safeBlocked||verdict==='INSUFFICIENT_DATA'||scoreUnavailable};
+    }
+    const UI_REGRESSION_FIXTURES=[
+      {name:'INSUFFICIENT_DATA hides score and meter at trust_score 100',payload:{verdict:'INSUFFICIENT_DATA',trust_score:100,evidence:{coverage:{complete:true,required_signals:['tls'],measured_signals:['tls']},signals:{tls:{status:'CHECKED_CLEAR'}},confidence:{sufficient_for_safe:true}}},expected:{verdict:'INSUFFICIENT_DATA',signal:'CHECKED_CLEAR',hideScore:true}},
+      {name:'all NOT_APPLICABLE cannot pass SAFE',payload:{verdict:'SAFE',trust_score:100,red_flags:[],evidence:{coverage:{complete:true,required_signals:['tls','content'],measured_signals:[],not_applicable_signals:['tls','content']},signals:{tls:{status:'NOT_APPLICABLE'},content:{status:'NOT_APPLICABLE'}},confidence:{sufficient_for_safe:true}}},expected:{verdict:'INSUFFICIENT_DATA',overall:'NOT_APPLICABLE',hideScore:true}},
+      {name:'evidence.signals.tls OBSERVED_RISK remains mapped to infrastructure',payload:{verdict:'SAFE',trust_score:100,red_flags:[],evidence:{signals:{tls:{status:'OBSERVED_RISK',reason:'TLS risk from backend',source:'tls_check',confidence:'high'}},coverage:{complete:true,required_signals:['tls'],measured_signals:['tls']},confidence:{sufficient_for_safe:true}}},expected:{verdict:'SUSPICIOUS',signal:'OBSERVED_RISK',axis:'infrastructure',overall:'OBSERVED_RISK',hideScore:true}},
+      {name:'every required signal must be CHECKED_CLEAR',payload:{verdict:'SAFE',trust_score:100,red_flags:[],evidence:{coverage:{complete:true,required_signals:['tls','content'],measured_signals:['tls']},signals:{tls:{status:'CHECKED_CLEAR'},content:{status:'NOT_APPLICABLE'}},confidence:{sufficient_for_safe:true}}},expected:{verdict:'INSUFFICIENT_DATA',hideScore:true}},
+      {name:'null trust_score hides score and meter even for another verdict',payload:{verdict:'DANGER',trust_score:null,red_flags:[],evidence:{coverage:{complete:true,required_signals:['tls']},signals:{tls:{status:'OBSERVED_RISK'}},confidence:{sufficient_for_safe:false}}},expected:{verdict:'DANGER',signal:'OBSERVED_RISK',hideScore:true}},
+      {name:'infrastructure alias normalizes to canonical tls signal',payload:{verdict:'SAFE',trust_score:88,red_flags:[],evidence:{coverage:{complete:true,required_signals:['infrastructure'],measured_signals:['infrastructure']},signals:{infrastructure:{status:'CHECKED_CLEAR',reason:'Backend-checked alias',source:'infra_probe',confidence:'high'}},confidence:{sufficient_for_safe:true}}},expected:{verdict:'SAFE',signal:'CHECKED_CLEAR',axis:'infrastructure',overall:'CHECKED_CLEAR',hideScore:false}},
+      {name:'measured required CHECKED_CLEAR signals may pass SAFE',payload:{verdict:'SAFE',trust_score:92,red_flags:[],evidence:{coverage:{complete:true,required_signals:['tls','content'],measured_signals:['tls','content']},signals:{tls:{status:'CHECKED_CLEAR'},content:{status:'CHECKED_CLEAR'}},confidence:{sufficient_for_safe:true}}},expected:{verdict:'SAFE',overall:'CHECKED_CLEAR',hideScore:false}},
+      {name:'unrequired evidence.signals OBSERVED_RISK is rendered and blocks SAFE',payload:{verdict:'SAFE',trust_score:100,red_flags:[],evidence:{coverage:{complete:true,required_signals:['tls'],measured_signals:['tls']},signals:{tls:{status:'CHECKED_CLEAR'},community_trust:{status:'OBSERVED_RISK',reason:'Community trust risk from backend'}},confidence:{sufficient_for_safe:true}}},expected:{verdict:'SUSPICIOUS',signal:'CHECKED_CLEAR',unrequiredSignal:'OBSERVED_RISK',overall:'OBSERVED_RISK',hideScore:true}},
+      {name:'SAFE with null trust_score fails closed to INSUFFICIENT_DATA',payload:{verdict:'SAFE',trust_score:null,red_flags:[],evidence:{coverage:{complete:true,required_signals:['tls'],measured_signals:['tls']},signals:{tls:{status:'CHECKED_CLEAR'}},confidence:{sufficient_for_safe:true}}},expected:{verdict:'INSUFFICIENT_DATA',signal:'CHECKED_CLEAR',overall:'CHECKED_CLEAR',hideScore:true}},
+      {name:'missing required_signals blocks SAFE without inferring requirements',payload:{verdict:'SAFE',trust_score:92,red_flags:[],evidence:{coverage:{complete:true,measured_signals:['tls']},signals:{tls:{status:'CHECKED_CLEAR'}},confidence:{sufficient_for_safe:true}}},expected:{verdict:'INSUFFICIENT_DATA',signal:'CHECKED_CLEAR',overall:'UNKNOWN',hasRequiredSignals:false,requiredCount:0,hideScore:true}}
+    ];
+    function runUiRegressionFixtures(){
+      const results=UI_REGRESSION_FIXTURES.map(fixture=>{
+        const report=signalsFor(fixture.payload),decision=verdictDecision(fixture.payload.verdict||'INSUFFICIENT_DATA',report,fixture.payload.trust_score);
+        const signal=report.signalList.find(item=>item.signal==='tls');
+        const unrequiredSignal=report.signalList.find(item=>item.signal==='community_trust');
+        const actual={verdict:decision.verdict,signal:signal?.state,axis:signal?.axis,unrequiredSignal:unrequiredSignal?.state,overall:report.overall,hasRequiredSignals:report.hasRequiredSignals,requiredCount:report.required.length,hideScore:decision.hideScore};
+        const passed=Object.entries(fixture.expected).every(([key,value])=>actual[key]===value);
+        return {name:fixture.name,passed,expected:fixture.expected,actual};
+      });
+      return {passed:results.every(result=>result.passed),results};
+    }
+    window.__ALETHEOR_UI_REGRESSION__={fixtures:UI_REGRESSION_FIXTURES,run:runUiRegressionFixtures};
+    const uiRegressionResult=runUiRegressionFixtures();
+    if(!uiRegressionResult.passed)console.error('Aletheor UI regression failure',uiRegressionResult.results.filter(result=>!result.passed));
+    function renderSignalStates(data){
+      const report=signalsFor(data),badge=$('#overallSignal');badge.textContent=report.overall;badge.className=`mb-3 inline-flex rounded-full border px-3 py-2 text-sm font-semibold ${SIGNAL_STYLE[report.overall]}`;
+      const root=$('#axisSignals');root.replaceChildren();
+      if(!report.signalList.length){const empty=document.createElement('p');empty.className='text-xs text-amber-100';empty.textContent='Backend không trả evidence.coverage.required_signals hoặc evidence.signals.';root.appendChild(empty)}
+      report.signalList.forEach(item=>{
+        const card=document.createElement('article');card.className='rounded-xl border border-slate-800 bg-[#0b121d] p-3';
+        const header=document.createElement('div');header.className='flex items-start justify-between gap-2';
+        const title=document.createElement('h3');title.className='text-sm font-medium text-slate-200';title.textContent=signalLabel(item.signal);
+        const state=document.createElement('span');state.className=`shrink-0 rounded-full border px-2 py-1 text-[10px] font-semibold ${SIGNAL_STYLE[item.state]}`;state.textContent=item.state;header.append(title,state);
+        const axis=document.createElement('p');axis.className='mt-1 text-[10px] text-slate-500';axis.textContent=item.axis?`Trục liên kết: ${axisLabel(item.axis)}`:'Không có ánh xạ trục trong UI.';
+        const backendState=document.createElement('p');backendState.className='mt-2 text-[10px] leading-4 text-slate-400';backendState.textContent=item.backendState===item.state?`Status backend: ${item.backendState}.`:`Status backend: ${item.backendState}; UI hiển thị OBSERVED_RISK do red_flags liên kết.`;
+        const reason=document.createElement('p');reason.className='mt-1 text-xs leading-5 text-slate-300';reason.textContent=`Lý do backend: ${item.reason}`;
+        let flagEvidence=null;if(item.linkedFlags.length){flagEvidence=document.createElement('p');flagEvidence.className='mt-2 text-xs leading-5 text-rose-200';flagEvidence.textContent=`red_flags liên kết: ${item.linkedFlags.map(flag=>`${flag.title||flag.category||'red_flag'}${flag.detail?`: ${flag.detail}`:''}`).join(' · ')}`}
+        const provenance=document.createElement('p');provenance.className='mt-2 text-[10px] leading-4 text-slate-500';provenance.textContent=[item.source?`Nguồn: ${item.source}`:'',item.confidence?`Độ tin cậy: ${item.confidence}`:''].filter(Boolean).join(' · ')||'Backend không trả source/confidence.';
+        card.append(header,axis,backendState,reason);if(flagEvidence)card.append(flagEvidence);card.append(provenance);root.appendChild(card);
+      });
+      const list=(value,labeler)=>Array.isArray(value)?(value.map(labeler).join(', ')||'không có'):`backend không trả ${labeler===signalLabel?'danh sách signal':'danh sách trục'}`;
+      const errors=report.coverage.errors&&typeof report.coverage.errors==='object'?Object.entries(report.coverage.errors).filter(([,value])=>value).map(([key,value])=>`${coverageLabel(key)}: ${value}`):[];
+      const invalid=report.coverage.invalid_signals&&typeof report.coverage.invalid_signals==='object'?Object.entries(report.coverage.invalid_signals).map(([key,value])=>`${signalLabel(key)}: ${value}`):[];
+      const confidenceLevel=report.confidence.level||'backend không trả';
+      const confidenceSafe=typeof report.confidence.sufficient_for_safe==='boolean'?(report.confidence.sufficient_for_safe?'có':'không'):'backend không trả';
+      const coverageText=[
+        `evidence.coverage.complete: ${report.coverage.complete===true?'true':report.coverage.complete===false?'false':'backend không trả'}.`,
+        `Signal bắt buộc: ${list(report.coverage.required_signals,signalLabel)}.`,
+        `Signal đã đo: ${list(report.coverage.measured_signals,signalLabel)}.`,
+        `Signal UNKNOWN: ${list(report.coverage.unknown_signals,signalLabel)}.`,
+        `Signal NOT_APPLICABLE: ${list(report.coverage.not_applicable_signals,signalLabel)}.`,
+        `Trục đã đo: ${list(report.coverage.measured_axes,axisLabel)}.`,
+        `Trục thiếu: ${list(report.coverage.missing_axes,axisLabel)}.`,
+        errors.length?`Lỗi backend: ${errors.join(' · ')}.`:'',
+        invalid.length?`Signal không hợp lệ: ${invalid.join(' · ')}.`:'',
+        `Confidence backend: ${confidenceLevel}; sufficient_for_safe: ${confidenceSafe}.`
+      ].filter(Boolean).join(' ');
+      $('#coverageSummary').textContent=coverageText;
+      $('#signalContractNote').textContent='Status/reason gốc được giữ từ evidence.signals[signal]; coverage đọc từ evidence.coverage, không suy CHECKED_CLEAR từ coverage. red_flags vẫn hiển thị riêng; flag có signal/axis/category khớp sẽ nâng state trình bày lên OBSERVED_RISK, đồng thời giữ status/reason backend để đối chiếu. tls→infrastructure và content→code_behavior.';
+      return report;
+    }
+    function setResult(data){
+      lastJson=JSON.stringify(data,null,2);$('#jsonOutput').textContent=lastJson;
+      const score=Math.max(0,Math.min(100,Number(data.trust_score)||0)),apiVerdict=data.verdict||'INSUFFICIENT_DATA',signalReport=renderSignalStates(data);
+      const {safeBlocked,verdict,hideScore}=verdictDecision(apiVerdict,signalReport,data.trust_score);
+      const verdictCopy={SAFE:'CHƯA PHÁT HIỆN · KHÔNG BẢO ĐẢM AN TOÀN',SUSPICIOUS:'CẦN XÁC MINH THÊM',DANGER:'RỦI RO CAO',INSUFFICIENT_DATA:'CHƯA ĐỦ DỮ LIỆU'};
+      $('#heroScore').hidden=hideScore;$('#heroScore').textContent=hideScore?'—':score;$('#heroScore').className=`text-5xl font-semibold ${verdict==='SAFE'?'text-mint':verdict==='DANGER'?'text-rose-400':'text-amber-300'}`;
+      $('#heroMeter').hidden=hideScore;$('#heroMeter').setAttribute('aria-valuenow',hideScore?'0':String(score));$('#heroMeter').firstElementChild.style.width=(hideScore?0:score)+'%';
+      $('#heroVerdict').textContent=verdictCopy[verdict]||'CẦN XÁC MINH THÊM';
+      $('#heroVerdict').className=`mb-1 rounded-full border px-2.5 py-1 text-xs ${verdict==='SAFE'?'border-mint/40 bg-mint/10 text-mint':verdict==='DANGER'?'border-rose-400/40 bg-rose-400/10 text-rose-300':'border-amber-400/40 bg-amber-400/10 text-amber-200'}`;
+      $('#heroSummary').textContent=safeBlocked?'API trả SAFE nhưng trust_score hoặc status/coverage/confidence/red_flags không đáp ứng điều kiện; UI đã chặn hiển thị SAFE và điểm để ưu tiên dữ liệu còn thiếu hoặc tín hiệu backend cụ thể bên dưới.':(data.summary||'Đã hoàn tất phân tích.');
+      if(safeBlocked)$('#signalContractNote').textContent+=' Mâu thuẫn: API trả SAFE nhưng trust_score hoặc state/coverage/confidence/red_flags không đạt điều kiện; UI chặn SAFE và điểm.';
+      const flags=data.red_flags||[];$('#flagCount').textContent=`${flags.length} cảnh báo`;
+      $('#flags').innerHTML=flags.length?flags.map(flag=>{const color=flag.severity==='critical'||flag.severity==='high'?'border-rose-400':flag.severity==='medium'?'border-amber-300':'border-cyan';return `<article class="flag ${color} rounded-r-xl bg-[#0b121d] p-3"><div class="flex items-center justify-between gap-2"><strong class="text-sm text-slate-200">${esc(flag.title)}</strong><span class="shrink-0 text-[10px] uppercase tracking-wider text-slate-400">${esc(flag.severity)}</span></div><p class="mt-1 text-xs leading-5 text-slate-300">${esc(flag.detail)}</p><div class="mt-2 text-[10px] text-slate-400">${esc(flag.category)}</div></article>`}).join(''):'<div class="rounded-xl border border-mint/20 bg-mint/5 p-4 text-sm leading-6 text-mint/80">Không có quy tắc cảnh báo nào khớp. Điều đó không đảm bảo nội dung an toàn.</div>';
+      const metricLabels={domain_age:'Tuổi tên miền',infrastructure:'Hạ tầng',code_behavior:'Hành vi mã',social_engineering:'Thao túng xã hội',community_trust:'Tín nhiệm cộng đồng'};
+      $('#metrics').innerHTML=Object.entries(data.radar_metrics||{}).map(([key,value])=>{const valid=typeof value==='number'&&Number.isFinite(value),metric=valid?Math.max(0,Math.min(100,value)):0;return `<div><div class="mb-1 flex justify-between text-xs"><span class="text-slate-300">${metricLabels[key]||esc(key)}</span><span class="text-slate-200">${valid?metric:'—'}</span></div><div class="meter"><i style="width:${metric}%"></i></div></div>`}).join('');
+      renderEvidence(data.evidence);
+      const transcript=data.evidence?.transcription;
+      if(transcript){$('#audioProgress').classList.remove('hidden');$('#audioProgressText').textContent=`Đã nhận dạng ${transcript.segments?.length||0} đoạn · ${transcript.language||'vi'} · ${transcript.model||'tiny'} CPU int8`;
+        const box=$('#transcriptBox');box.replaceChildren();box.classList.remove('hidden');
+        if(transcript.segments?.length)transcript.segments.forEach(segment=>{const row=document.createElement('div');row.className='flex gap-3';const time=document.createElement('span');time.className='shrink-0 text-cyan';time.textContent=`${Number(segment.start).toFixed(1)}–${Number(segment.end).toFixed(1)}s`;const text=document.createElement('span');text.textContent=segment.text||'';row.append(time,text);box.appendChild(row)});
+        else box.textContent=transcript.transcript||'Không nhận dạng được lời nói.';
+      }
+      $('#resultStatus').textContent=`Đã nhận kết quả ${data.kind||'phân tích'}: ${verdictCopy[verdict]||verdict}, signal ${signalReport.overall}${hideScore?' (điểm và meter bị ẩn do thiếu điều kiện evidence)':''}.`;
+    }
+    async function run(button,operation){
+      cancelCurrent();clearError();clearResult('Đang phân tích…');
+      const requestId=++requestSeq,controller=new AbortController();activeController=controller;activeButton=button;setBusy(button,true);
+      try{const result=await operation(controller.signal);if(requestId===requestSeq)setResult(result)}
+      catch(error){if(requestId===requestSeq&&error.name!=='AbortError'){clearResult('Không có kết quả hợp lệ cho yêu cầu này.');showError(error.message||'Không thể hoàn tất yêu cầu.')}}
+      finally{if(requestId===requestSeq){activeController=null;activeButton=null;setBusy(button,false)}}
+    }
+    function activateTab(tab,moveFocus=false){
+      const button=$(`#tab-${tab}`);if(!button)return;
+      const changed=button.getAttribute('aria-selected')!=='true';
+      $$('.tab-btn').forEach(item=>{const selected=item===button;item.setAttribute('aria-selected',String(selected));item.tabIndex=selected?0:-1});
+      $$('.tab-panel').forEach(panel=>{const selected=panel.id===`panel-${tab}`;panel.hidden=!selected;panel.classList.toggle('active',selected)});
+      if(moveFocus)button.focus();
+      if(changed)resetForModeChange(`Đã chuyển sang ${button.textContent.trim()}; kết quả trước đó đã được xóa.`);
+    }
+    $$('.tab-btn').forEach(button=>button.addEventListener('click',()=>activateTab(button.dataset.tab)));
+    $('#inspectionTabs').addEventListener('keydown',event=>{
+      const tabs=$$('.tab-btn'),index=tabs.indexOf(document.activeElement);if(index<0)return;
+      let next=index;if(event.key==='ArrowRight')next=(index+1)%tabs.length;else if(event.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;
+      event.preventDefault();activateTab(tabs[next].dataset.tab,true);
+    });
+
+    async function loadSamples(){
+      try{samples=await api('/api/v1/samples');
+        $('#urlSamples').innerHTML=(samples.urls||[]).map(item=>`<button type="button" data-url="${esc(item.url)}" class="sample-url rounded-lg border border-slate-700 px-3 py-2 text-xs text-slate-300 hover:border-cyan/50 hover:text-cyan">${esc(item.label)}</button>`).join('');
+        $('#textSamples').innerHTML=(samples.texts||[]).map(item=>`<button type="button" data-text-id="${esc(item.id)}" class="sample-text rounded-lg border border-slate-700 px-3 py-2 text-xs text-slate-300 hover:border-cyan/50 hover:text-cyan">${esc(item.label)}</button>`).join('');
+        $$('.sample-url').forEach(button=>button.addEventListener('click',()=>{$('#urlInput').value=button.dataset.url}));
+        $$('.sample-text').forEach(button=>button.addEventListener('click',()=>{$('#textInput').value=samples.texts.find(item=>item.id===button.dataset.textId)?.text||''}));
+      }catch(error){showError('Không tải được mẫu: '+error.message)}
+    }
+    $('#urlRun').addEventListener('click',()=>run($('#urlRun'),signal=>api('/api/v1/inspect/url',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:$('#urlInput').value}),signal})));
+    $('#urlInput').addEventListener('keydown',event=>{if(event.key==='Enter')$('#urlRun').click()});
+    $('#textRun').addEventListener('click',()=>run($('#textRun'),signal=>api('/api/v1/inspect/text',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('#textInput').value,gemini_opt_in:$('#geminiOptIn').checked}),signal})));
+
+    const zone=$('#dropzone'),fileInput=$('#qrFile');
+    zone.addEventListener('click',()=>fileInput.click());
+    fileInput.addEventListener('change',()=>{selectedQR=fileInput.files?.[0]||null;$('#qrFileName').textContent=selectedQR?.name||'Chưa chọn tệp'});
+    ['dragenter','dragover'].forEach(type=>zone.addEventListener(type,event=>{event.preventDefault();zone.classList.add('drag')}));
+    ['dragleave','drop'].forEach(type=>zone.addEventListener(type,event=>{event.preventDefault();zone.classList.remove('drag')}));
+    zone.addEventListener('drop',event=>{selectedQR=event.dataTransfer?.files?.[0]||null;$('#qrFileName').textContent=selectedQR?.name||'Chưa chọn tệp'});
+    $('#qrSample').addEventListener('click',async()=>{clearError();try{const response=await fetch('/api/v1/samples/qr-image');if(!response.ok)throw Error('Chưa có ảnh QR mẫu. Chạy python test_samples/generate_mock_assets.py trước.');selectedQR=new File([await response.blob()],'mock_malicious_qr.png',{type:'image/png'});$('#qrFileName').textContent='mock_malicious_qr.png · mô phỏng'}catch(error){showError(error.message)}});
+    $('#qrRun').addEventListener('click',()=>run($('#qrRun'),async signal=>{if(!selectedQR)throw Error('Hãy chọn hoặc tải ảnh QR mẫu trước.');const form=new FormData();form.append('file',selectedQR);return api('/api/v1/inspect/qr',{method:'POST',body:form,signal})}));
+
+    const allowedAudioSuffixes=new Set(['.mp3','.wav','.m4a','.ogg','.flac','.webm']);
+    $('#audioRun').addEventListener('click',()=>run($('#audioRun'),async signal=>{
+      const file=$('#audioFile').files?.[0];if(!file)throw Error('Hãy chọn tệp âm thanh.');
+      const suffix=file.name.slice(file.name.lastIndexOf('.')).toLowerCase();if(!allowedAudioSuffixes.has(suffix))throw Error('Chỉ chấp nhận phần mở rộng .mp3, .wav, .m4a, .ogg, .flac hoặc .webm.');
+      $('#audioProgress').classList.remove('hidden');$('#transcriptBox').classList.remove('hidden');$('#transcriptBox').replaceChildren();$('#audioProgressText').textContent='Đang gửi âm thanh; khởi tạo Whisper CPU int8…';
+      const form=new FormData();form.append('file',file);const response=await fetch('/api/v1/inspect/audio/stream',{method:'POST',body:form,signal});
+      if(!response.ok){let body={};try{body=await response.json()}catch{}throw Error(body.detail||`Yêu cầu thất bại (${response.status})`)}
+      if(!response.body)throw Error('Máy chủ không trả luồng kết quả audio.');
+      const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='',finalResult=null;
+      const handle=line=>{if(!line.trim())return;const event=JSON.parse(line);
+        if(event.event==='progress')$('#audioProgressText').textContent=event.message||'Đang xử lý audio…';
+        if(event.event==='meta')$('#audioProgressText').textContent=`Đang nhận dạng · ${event.language||'vi'} · ${event.model||'tiny'} CPU int8`;
+        if(event.event==='segment'){const row=document.createElement('div');row.className='flex gap-3';const time=document.createElement('span');time.className='shrink-0 text-cyan';time.textContent=`${Number(event.start).toFixed(1)}–${Number(event.end).toFixed(1)}s`;const text=document.createElement('span');text.textContent=event.text||'';row.append(time,text);$('#transcriptBox').appendChild(row);$('#transcriptBox').scrollTop=$('#transcriptBox').scrollHeight}
+        if(event.event==='error')throw Error(event.detail||'Lỗi nhận dạng âm thanh.');if(event.event==='result')finalResult=event.data;
+      };
+      while(true){const chunk=await reader.read();buffer+=decoder.decode(chunk.value||new Uint8Array(),{stream:!chunk.done});const lines=buffer.split('\n');buffer=lines.pop();for(const line of lines)handle(line);if(chunk.done)break}
+      if(buffer.trim())handle(buffer);if(!finalResult)throw Error('Luồng âm thanh kết thúc trước khi có kết quả.');return finalResult;
+    }));
+
+    $('#copyJson').addEventListener('click',async()=>{if(!lastJson)return;try{await navigator.clipboard.writeText(lastJson);$('#copyJson').textContent='Đã sao chép';setTimeout(()=>$('#copyJson').textContent='Sao chép',1300)}catch{$('#jsonOutput').focus()}});
+    clearResult('Chọn một kênh kiểm tra để bắt đầu.');
+    api('/health').then(()=>{$('#apiDot').className='h-2 w-2 rounded-full bg-mint';$('#apiState').textContent='API trực tuyến';$('#apiState').className='text-mint'}).catch(()=>{$('#apiDot').className='h-2 w-2 rounded-full bg-rose-400';$('#apiState').textContent='API chưa sẵn sàng';$('#apiState').className='text-rose-300'});
+    api('/api/v1/privacy').then(data=>{
+      const retention=Number(data.retention_days),audioLimit=Number(data.audio_max_duration_seconds)||120;
+      $('#privacyNotice').textContent=`Kết quả/evidence (có thể gồm URL hoặc payload QR) và transcript audio được lưu trong SQLite backend, được giữ tối đa ${Number.isFinite(retention)?retention:'cấu hình máy chủ'} ngày; bản ghi quá hạn được dọn khi ứng dụng khởi động, ghi kết quả hoặc đọc lịch sử. Có thể xóa qua API /api/v1/history. Tệp audio tạm được xóa khi worker kết thúc; audio tối đa ${audioLimit} giây, ${data.audio_max_concurrency||1} tác vụ đồng thời, hàng đợi ${data.audio_queue??0}.`;
+      $('#geminiServerStatus').textContent=data.gemini_enabled_by_operator?'Máy chủ đã bật Gemini và có API key; nội dung văn bản chỉ được gửi khi checkbox cũng được tick cho yêu cầu đó.':'Máy chủ chưa bật Gemini hoặc chưa có API key; tick consent vẫn không gửi nội dung ra ngoài.';
+    }).catch(()=>{$('#geminiServerStatus').textContent='Không xác định được cấu hình Gemini của máy chủ; chỉ API mới xác nhận được Gemini có được dùng hay không.'});
+    loadSamples();
+  </script>
+</body>
+</html>

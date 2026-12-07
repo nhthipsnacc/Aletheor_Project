@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aletheor MP3 Checker - Sàng lọc lừa đảo bằng giọng nói</title>
+<link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">A</div>
+    <div>
+      <h1>ALETHEOR <span>MP3 CHECKER</span></h1>
+      <p>Chuyển giọng nói thành văn bản · AI đánh giá rủi ro · Aletheor Core kiểm tra liên kết</p>
+    </div>
+  </div>
+  <div class="status-strip">
+    <div class="status-pill" id="pill-ai"><i></i><span>AI: đang kiểm tra</span></div>
+    <div class="status-pill" id="pill-stt"><i></i><span>Chuyển giọng nói: đang kiểm tra</span></div>
+    <div class="status-pill" id="pill-core"><i></i><span>Core: đang kiểm tra</span></div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel input-panel">
+    <h2 class="panel-title">Tệp âm thanh cần kiểm tra</h2>
+
+    <label class="field">
+      <span>Model AI dùng cho chuyển giọng nói và phân tích</span>
+      <select id="model-select"></select>
+      <em class="model-hint" id="model-hint">Mặc định: Gemini 3.1 Flash Lite</em>
+    </label>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" id="tab-file" type="button" data-tab="file">Tệp mp3 / wav</button>
+      <button class="tab" id="tab-manual" type="button" data-tab="manual">Chép lời thủ công</button>
+    </div>
+
+    <div class="tab-panel" id="panel-file">
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.flac" hidden />
+        <div class="dropzone-icon">🎧</div>
+        <p class="dropzone-title" id="dropzone-title">Kéo thả tệp âm thanh vào đây</p>
+        <p class="dropzone-sub">mp3, wav, m4a, ogg, webm · tối đa 20 MB</p>
+        <button class="btn ghost" id="browse" type="button">Chọn tệp từ máy</button>
+      </div>
+
+      <div class="file-preview" id="file-preview" hidden>
+        <div class="file-meta">
+          <span class="file-name" id="file-name">—</span>
+          <span class="file-size" id="file-size">—</span>
+        </div>
+        <audio id="player" controls></audio>
+      </div>
+
+      <label class="field">
+        <span>Số điện thoại / tên người gọi hiển thị <em>(không bắt buộc)</em></span>
+        <input id="caller" type="text" maxlength="80" placeholder="VD: 0901 234 567, Công an TP.HCM..." autocomplete="off" />
+      </label>
+
+      <label class="field">
+        <span>Ghi chú của bạn về cuộc gọi <em>(không bắt buộc)</em></span>
+        <input id="note" type="text" maxlength="200" placeholder="VD: Cuộc gọi lạ lúc 22h, giọng nói giả bảo hiểm..." autocomplete="off" />
+      </label>
+
+      <div class="consent">
+        <label class="checkbox">
+          <input type="checkbox" id="consent" />
+          <span>Tôi đồng ý gửi tệp âm thanh (và văn bản chép lời) tới dịch vụ AI của Google AI Studio để chuyển giọng nói thành văn bản và phân tích. Không đồng ý thì hệ thống chỉ dùng bộ quy tắc cục bộ và không nhận được lời nói tự động.</span>
+        </label>
+        <p class="note">Tuân thủ PDPA 2010: tệp âm thanh không được lưu trữ trên máy chủ; link nói ra trong lời nói được kiểm tra kỹ thuật tại máy chủ nội bộ.</p>
+      </div>
+
+      <div class="actions">
+        <button id="submit" class="btn primary" type="button">Phân tích tệp âm thanh</button>
+        <button id="reset" class="btn ghost" type="button">Xóa</button>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-manual" hidden>
+      <label class="field">
+        <span>Lời nói đã chép</span>
+        <textarea id="manual-transcript" rows="10" maxlength="12000" placeholder="Dán nội dung lời nói của cuộc gọi vào đây..."></textarea>
+      </label>
+
+      <label class="field">
+        <span>Số điện thoại / tên người gọi <em>(không bắt buộc)</em></span>
+        <input id="manual-caller" type="text" maxlength="80" placeholder="VD: 0901 234 567" autocomplete="off" />
+      </label>
+
+      <div class="consent">
+        <label class="checkbox">
+          <input type="checkbox" id="manual-consent" />
+          <span>Tôi đồng ý gửi văn bản lời nói tới dịch vụ AI bên ngoài để phân tích.</span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="submit-manual" class="btn primary" type="button">Phân tích văn bản lời nói</button>
+      </div>
+    </div>
+
+    <div class="samples">
+      <span class="samples-label">Mẫu kiểm thử nhanh (chép lời mẫu):</span>
+      <div id="sample-list" class="sample-chips"></div>
+    </div>
+  </section>
+
+  <section class="panel result-panel" id="result-panel">
+    <div class="placeholder" id="placeholder">
+      <div class="placeholder-icon">🛡️</div>
+      <h3>Chưa có kết quả</h3>
+      <p>Tải tệp mp3 lên để hệ thống chuyển giọng nói thành văn bản, đưa cho AI đánh giá mức độ lừa đảo và đưa ra hướng xử lý cụ thể.</p>
+    </div>
+
+    <div class="result" id="result" hidden>
+      <div class="verdict-card" id="verdict-card">
+        <div class="score-ring" id="score-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="score-value"><span id="score">0</span><small>/100</small></div>
+        </div>
+        <div class="verdict-body">
+          <div class="verdict-head">
+            <h3 id="verdict-label">—</h3>
+            <span class="risk-badge" id="risk-badge">—</span>
+          </div>
+          <p class="summary" id="summary"></p>
+          <div class="meta-row">
+            <span class="meta-chip" id="mode-chip">—</span>
+            <span class="meta-chip" id="latency-chip">—</span>
+            <span class="meta-chip" id="confidence-chip">—</span>
+            <span class="meta-chip" id="stt-chip">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="block" id="audio-block" hidden>
+        <h4>Thông số tệp âm thanh</h4>
+        <div class="audio-meta" id="audio-meta"></div>
+        <p class="explanation sender-analysis" id="recording-profile" hidden></p>
+      </div>
+
+      <div class="block" id="transcript-block" hidden>
+        <h4>Văn bản lời nói</h4>
+        <p class="explanation transcript-box" id="transcript-text"></p>
+      </div>
+
+      <div class="block">
+        <h4>Nhóm rủi ro phát hiện</h4>
+        <div class="chips" id="category-chips"></div>
+      </div>
+
+      <div class="block">
+        <h4>Giải thích chi tiết</h4>
+        <p class="explanation" id="explanation"></p>
+        <p class="explanation sender-analysis" id="caller-analysis" hidden></p>
+      </div>
+
+      <div class="block" id="evidence-block" hidden>
+        <h4>Bằng chứng do AI trích dẫn từ lời nói</h4>
+        <div class="evidence-list" id="evidence-list"></div>
+      </div>
+
+      <div class="block" id="voice-block" hidden>
+        <h4>Gợi ý từ lời nói <em>(tham khảo - KHÔNG quyết định phán quyết)</em></h4>
+        <ul class="reason-list" id="voice-list"></ul>
+      </div>
+
+      <div class="block" id="uncertainty-block" hidden>
+        <h4>Điều chưa chắc chắn</h4>
+        <ul class="action-list" id="uncertainty-list"></ul>
+      </div>
+
+      <div class="block">
+        <h4>Lý do &amp; tín hiệu cảnh báo</h4>
+        <ul class="reason-list" id="reason-list"></ul>
+      </div>
+
+      <div class="block">
+        <h4>Hướng xử lý khuyến nghị</h4>
+        <ol class="action-list" id="action-list"></ol>
+      </div>
+
+      <div class="block" id="link-block" hidden>
+        <h4>Phân tích liên kết nói trong lời nói</h4>
+        <div class="link-list" id="link-list"></div>
+      </div>
+
+      <div class="block" id="phone-block" hidden>
+        <h4>Số điện thoại phát hiện trong lời nói</h4>
+        <div class="chips" id="phone-chips"></div>
+      </div>
+
+      <div class="block" id="account-block" hidden>
+        <h4>Dãy số giống số tài khoản / thẻ phát hiện trong lời nói</h4>
+        <div class="chips" id="account-chips"></div>
+      </div>
+
+      <p class="disclaimer" id="disclaimer"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>Aletheor AI · MP3 Checker v1.0.0</span>
+  <span id="footer-core">Aletheor Core: —</span>
+</footer>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>

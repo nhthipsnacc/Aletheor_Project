@@ -1,0 +1,113 @@
+{
+  "artifact_type": "authoritative_slide_ready_assumed_metrics",
+  "prominent_status": "HYPOTHETICAL — NOT OBSERVED OR EMPIRICAL",
+  "sample_size": 200,
+  "positive_class": "risk_or_policy_review_signal",
+  "confusion_matrix": {
+    "status": "HYPOTHETICAL — NOT OBSERVED OR EMPIRICAL",
+    "orientation": "rows=actual, columns=predicted; positive=synthetic risk/policy-review signal",
+    "labels": [
+      "risk_or_policy_review_signal",
+      "legitimate"
+    ],
+    "counts": {
+      "actual_positive_predicted_positive_TP": 90,
+      "actual_positive_predicted_negative_FN": 10,
+      "actual_negative_predicted_positive_FP": 8,
+      "actual_negative_predicted_negative_TN": 92
+    },
+    "matrix": [
+      {
+        "actual": "risk_or_policy_review_signal",
+        "predicted_positive": 90,
+        "predicted_negative": 10
+      },
+      {
+        "actual": "legitimate",
+        "predicted_positive": 8,
+        "predicted_negative": 92
+      }
+    ],
+    "metrics_percent": {
+      "accuracy": 91.0,
+      "precision": 91.84,
+      "recall_sensitivity": 90.0,
+      "f1": 90.91,
+      "specificity": 92.0,
+      "false_positive_rate": 8.0,
+      "false_negative_rate": 10.0
+    },
+    "arithmetic": {
+      "accuracy": "(TP+TN)/N = (90+92)/200 = 91.00%",
+      "precision": "TP/(TP+FP) = 90/98 = 91.84%",
+      "recall_sensitivity": "TP/(TP+FN) = 90/100 = 90.00%",
+      "f1": "2TP/(2TP+FP+FN) = 180/198 = 90.91%",
+      "specificity": "TN/(TN+FP) = 92/100 = 92.00%"
+    },
+    "positive_label": "Risk / policy-review signal detected (hypothetical)",
+    "negative_label": "Legitimate / no risk indicator (hypothetical)"
+  },
+  "limitations": [
+    "All confusion counts, metrics and latency figures are illustrative assumptions for slides, not observed results.",
+    "The balanced hypothetical dataset does not estimate real-world prevalence or production performance.",
+    "Risk/policy-review is a synthetic rule outcome, not a legal judgment or claim that a real website is malicious.",
+    "No performance test or latency benchmark was run."
+  ],
+  "evaluation_definition": {
+    "positive": "A synthetic risk or policy-review signal is detected; this is not a finding that a real site is malicious.",
+    "negative": "Legitimate origin/site case is not flagged by the hypothetical binary evaluation.",
+    "status": "Illustrative 200-sample scenario only; no detector run or empirical data."
+  },
+  "latency_matrix": {
+    "status": "HYPOTHETICAL — NOT OBSERVED OR EMPIRICAL",
+    "unit": "ms",
+    "columns": [
+      "category",
+      "n",
+      "assumed_mean_ms",
+      "assumed_p50_ms",
+      "assumed_p95_ms",
+      "assumed_p99_ms"
+    ],
+    "rows": [
+      {
+        "category": "Bank impersonation synthetic brand-mismatch signal",
+        "n": 50,
+        "assumed_mean_ms": 47,
+        "assumed_p50_ms": 42,
+        "assumed_p95_ms": 83,
+        "assumed_p99_ms": 116
+      },
+      {
+        "category": "Online gambling policy-risk review",
+        "n": 25,
+        "assumed_mean_ms": 43,
+        "assumed_p50_ms": 39,
+        "assumed_p95_ms": 75,
+        "assumed_p99_ms": 99
+      },
+      {
+        "category": "Legitimate complex origins",
+        "n": 100,
+        "assumed_mean_ms": 68,
+        "assumed_p50_ms": 61,
+        "assumed_p95_ms": 121,
+        "assumed_p99_ms": 166
+      },
+      {
+        "category": "Stealth form synthetic behavior signal",
+        "n": 25,
+        "assumed_mean_ms": 97,
+        "assumed_p50_ms": 88,
+        "assumed_p95_ms": 173,
+        "assumed_p99_ms": 228
+      }
+    ],
+    "sample_count_total": 200,
+    "weighted_latency_sum_ms": 12650,
+    "weighted_mean_ms": 63.25,
+    "arithmetic": "(50*47 + 25*43 + 100*68 + 25*97) / 200 = 12,650 / 200 = 63.25 ms",
+    "percentile_note": "Percentiles are assumed independently per category; no overall p50/p95/p99 is provided because category percentiles cannot be combined by simple averaging."
+  },
+  "supersedes": "/workspace/qa_metrics_slide_ready.json; exclude that older table from the final handoff to keep one authoritative latency set."
+}

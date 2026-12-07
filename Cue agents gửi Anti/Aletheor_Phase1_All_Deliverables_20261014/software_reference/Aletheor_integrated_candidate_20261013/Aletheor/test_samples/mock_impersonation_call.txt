@@ -1,0 +1,5 @@
+Kịch bản mô phỏng cuộc gọi mạo danh (KHÔNG gọi thật):
+
+"Alo, tôi gọi từ cơ quan công an. Tài khoản của anh/chị liên quan đến vụ án, cần xác minh ngay trong hôm nay. Đọc mã OTP để chúng tôi phong tỏa tài sản và tránh lệnh bắt tạm giam."
+
+Mục đích: minh họa dấu hiệu gây áp lực, mạo danh cơ quan chức năng và xin OTP. Không chứa số điện thoại hoặc tài khoản ngân hàng thật.

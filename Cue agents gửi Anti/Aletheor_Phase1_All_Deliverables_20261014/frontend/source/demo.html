@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Aletheor — Demo Warning Overlay</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #14243a; background: #eef4f6; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; }
+    main { width: min(100%, 680px); padding: clamp(22px, 5vw, 42px); border: 1px solid #ced9df; border-radius: 22px; background: #fff; box-shadow: 0 20px 60px #1020301c; }
+    .label { display: inline-flex; padding: 7px 11px; border-radius: 999px; background: #e8f5ef; color: #087550; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { margin: 18px 0 10px; font-size: clamp(27px, 6vw, 42px); line-height: 1.1; }
+    p { color: #43546a; line-height: 1.65; }
+    .notice { margin-top: 22px; padding: 15px; border-left: 4px solid #12a879; border-radius: 8px; background: #f1faf6; }
+    .button { min-height: 48px; margin-top: 18px; padding: 12px 18px; border: 0; border-radius: 12px; background: #14243a; color: #fff; font: inherit; font-weight: 750; cursor: pointer; }
+    .button:focus-visible { outline: 3px solid #12a879; outline-offset: 3px; }
+    #safe-state { display: none; margin-top: 20px; color: #087550; font-weight: 700; }
+  </style>
+  <script src="./warning-overlay.js" defer></script>
+</head>
+<body>
+  <main>
+    <span class="label">Bản xem trước cục bộ</span>
+    <h1>Trang mô phỏng không đáng tin cậy</h1>
+    <p>Đây là trang nền minh hoạ để xem Warning Overlay. Không có biểu mẫu đăng nhập, dữ liệu nhạy cảm hay request mạng.</p>
+    <div class="notice"><strong>Ghi chú:</strong> Overlay ở demo chỉ là lớp giao diện tham khảo; chưa nối với extension hoặc dịch vụ chấm điểm.</div>
+    <button class="button" id="show-warning" type="button">Hiện cảnh báo mẫu</button>
+    <p id="safe-state" role="status" aria-live="polite"></p>
+  </main>
+  <script>
+    const show = document.getElementById('show-warning');
+    const safeState = document.getElementById('safe-state');
+    show.addEventListener('click', () => {
+      safeState.style.display = 'none';
+      window.AletheorWarningOverlay.mount({
+        severity: 'CRITICAL',
+        pageOrigin: 'https://secure-vietcombank-login.example',
+        incidentId: 'ALT-DEMO-2048',
+        reasonCodes: ['DOMAIN_IDENTITY_MISMATCH', 'FORM_DESTINATION_MISMATCH', 'INSUFFICIENT_EVIDENCE'],
+        onSafeExit: () => {
+          window.AletheorWarningOverlay.destroy();
+          safeState.textContent = 'Đã đóng lớp cảnh báo mẫu. Demo không điều hướng hoặc gửi dữ liệu.';
+          safeState.style.display = 'block';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
