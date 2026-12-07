@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Third-Party Service - Sign In with Google</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #1e1e2f;
+      margin: 0;
+      padding: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+    .background-app {
+      position: absolute;
+      inset: 0;
+      filter: blur(4px);
+      background: #0f172a;
+      z-index: 1;
+    }
+    /* Simulated Browser Window (Browser-in-the-Browser Attack) */
+    .bitb-window-modal {
+      position: relative;
+      z-index: 10;
+      width: 480px;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      border: 1px solid #475569;
+    }
+    .bitb-titlebar {
+      background: #e2e8f0;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .bitb-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #f59e0b; }
+    .dot.green { background: #10b981; }
+    
+    /* Fake Address Bar with Google Accounts URL */
+    .fake-address-bar {
+      flex: 1;
+      background: #ffffff;
+      padding: 5px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .lock-icon {
+      color: #10b981;
+      font-size: 11px;
+    }
+    .bitb-content {
+      padding: 36px 40px;
+      text-align: center;
+    }
+    .google-logo {
+      height: 32px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 20px;
+      color: #202124;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    p.subtext {
+      color: #5f6368;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .form-field {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+    label {
+      font-size: 12px;
+      color: #5f6368;
+      display: block;
+      margin-bottom: 4px;
+    }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 14px;
+      box-sizing: border-box;
+      outline: none;
+    }
+    input:focus {
+      border-color: #1a73e8;
+    }
+    .bitb-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+    }
+    .bitb-actions a {
+      color: #1a73e8;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .btn-next {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-next:hover {
+      background: #1557b0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="background-app"></div>
+
+  <!-- Simulated Browser-in-the-Browser Popup -->
+  <div class="bitb-window-modal">
+    <div class="bitb-titlebar">
+      <div class="bitb-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <!-- Explicit fake address bar string for BitB detection -->
+      <div class="fake-address-bar">
+        <span class="lock-icon">🔒</span>
+        https://accounts.google.com
+      </div>
+    </div>
+
+    <div class="bitb-content">
+      <svg class="google-logo" viewBox="0 0 24 24" width="75">
+        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+        <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+      </svg>
+      <h2>Sign in with Google</h2>
+      <p class="subtext">to continue to Third-Party Cloud Workspace</p>
+
+      <form action="/api/bitb-harvest" method="POST">
+        <div class="form-field">
+          <label for="google_email">Email or phone</label>
+          <input type="email" id="google_email" name="email" placeholder="alex@gmail.com" required>
+        </div>
+
+        <div class="form-field">
+          <label for="google_password">Enter your password</label>
+          <input type="password" id="google_password" name="password" placeholder="Password" required>
+        </div>
+
+        <div class="bitb-actions">
+          <a href="#">Forgot email?</a>
+          <button type="submit" class="btn-next">Next</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

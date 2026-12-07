@@ -1,0 +1,257 @@
+{
+  "schema_version": "3.0",
+  "artifact_status": "operational",
+  "description": "Enterprise-grade pluggable whitelist of verified first-party platform domains modeled after Kaspersky KSN Top-Sites Whitelist. Domains listed here receive instant fast-path exemption by the Aletheor AI engine to achieve zero false positives and sub-millisecond response latency across global and ASEAN digital infrastructure.",
+  "matching_semantics": "exact_registrable_domain_match",
+  "scope_limitations": [
+    "Whitelist chỉ áp dụng cho đúng registrable domain được khai báo, không áp dụng cho subdomain giả mạo ngoài danh sách root domain.",
+    "Việc bỏ qua kiểm tra áp dụng chính sách Fast-Pass theo chuẩn Kaspersky Security Network (KSN) để giảm thiểu tối đa False Positives trên các hạ tầng uy tín toàn cầu và ASEAN.",
+    "Mọi thay đổi được đồng bộ tự động giữa Backend Engine và Client Chrome Extension."
+  ],
+  "platforms": [
+    {
+      "id": "zalo",
+      "name": "Zalo",
+      "root_domains": ["zalo.me", "zalo.vn", "zapps.vn"],
+      "category": "Messaging & Social Platform (Vietnam)",
+      "reason": "Nền tảng nhắn tin và dịch vụ số quốc gia của Việt Nam."
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "root_domains": [
+        "google.com", "google.com.vn", "google.com.my", "google.com.sg", "google.co.id",
+        "google.co.th", "google.com.ph", "google.co.jp", "google.co.uk", "youtube.com",
+        "youtu.be", "gmail.com", "android.com", "googleapis.com", "gstatic.com", "googleusercontent.com"
+      ],
+      "category": "Search & Cloud Infrastructure (Global)",
+      "reason": "Hạ tầng tìm kiếm, email và dịch vụ đám mây công cộng toàn cầu của Google."
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "root_domains": [
+        "microsoft.com", "live.com", "office.com", "office365.com", "bing.com",
+        "msn.com", "azure.com", "microsoftonline.com", "windows.com", "outlook.com",
+        "visualstudio.com", "skype.com", "linkedin.com"
+      ],
+      "category": "Operating System & Enterprise Cloud (Global)",
+      "reason": "Hạ tầng phần mềm, hệ điều hành và định danh doanh nghiệp Microsoft."
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "root_domains": ["apple.com", "icloud.com", "mzstatic.com", "apple-dns.net"],
+      "category": "Consumer Technology & Cloud (Global)",
+      "reason": "Cổng dịch vụ Apple ID và hạ tầng thiết bị Apple chính thức."
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "root_domains": [
+        "facebook.com", "fb.com", "messenger.com", "instagram.com", "whatsapp.com",
+        "threads.net", "fbcdn.net", "meta.com"
+      ],
+      "category": "Social Networking & Communication (Global)",
+      "reason": "Mạng xã hội và nền tảng nhắn tin toàn cầu của Meta."
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon & AWS",
+      "root_domains": ["amazon.com", "amazon.sg", "amazonaws.com", "cloudfront.net", "primevideo.com", "media-amazon.com"],
+      "category": "E-Commerce & Cloud Infrastructure (Global)",
+      "reason": "Hạ tầng thương mại điện tử và điện toán đám mây AWS."
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "root_domains": ["cloudflare.com", "cloudflare-dns.com", "cdnjs.com", "workers.dev", "cloudflareclient.com"],
+      "category": "Edge Network & Internet Security (Global)",
+      "reason": "Mạng lưới phân phối nội dung và an ninh Internet toàn cầu."
+    },
+    {
+      "id": "cdn_infrastructure",
+      "name": "Global Edge CDN Providers",
+      "root_domains": [
+        "fastly.net", "akamai.net", "akamaized.net", "akamaihd.net",
+        "jsdelivr.net", "unpkg.com", "bootstrapcdn.com", "cdn77.org", "keycdn.com"
+      ],
+      "category": "Content Delivery Networks (Global)",
+      "reason": "Mạng phân phối tài nguyên thư viện và tệp tĩnh phổ biến toàn cầu."
+    },
+    {
+      "id": "developer_platforms",
+      "name": "Global Developer Platforms",
+      "root_domains": [
+        "github.com", "github.io", "gitlab.com", "stackoverflow.com", "npmjs.com",
+        "pypi.org", "docker.com", "huggingface.co", "kaggle.com", "bitbucket.org",
+        "vercel.com", "netlify.com", "supabase.com", "firebase.google.com"
+      ],
+      "category": "Developer & Open Source Ecosystems (Global)",
+      "reason": "Hạ tầng mã nguồn, kho lưu trữ gói phần mềm và nền tảng AI thế giới."
+    },
+    {
+      "id": "wikipedia",
+      "name": "Wikimedia Foundation",
+      "root_domains": ["wikipedia.org", "wikimedia.org", "wiktionary.org"],
+      "category": "Open Knowledge & Encyclopedia (Global)",
+      "reason": "Bách khoa toàn thư mở quốc tế phi lợi nhuận."
+    },
+    {
+      "id": "ai_foundations",
+      "name": "Generative AI Foundations",
+      "root_domains": ["openai.com", "chatgpt.com", "anthropic.com", "claude.ai", "perplexity.ai", "mistral.ai"],
+      "category": "Artificial Intelligence Platforms (Global)",
+      "reason": "Nền tảng trí tuệ nhân tạo tạo sinh hàng đầu thế giới."
+    },
+    {
+      "id": "shopee",
+      "name": "Shopee",
+      "root_domains": [
+        "shopee.vn", "shopee.com.my", "shopee.sg", "shopee.co.id", "shopee.co.th",
+        "shopee.ph", "shopeepay.vn", "shopeepay.com.my"
+      ],
+      "category": "E-Commerce (Southeast Asia)",
+      "reason": "Sàn thương mại điện tử và ví thanh toán hàng đầu Đông Nam Á."
+    },
+    {
+      "id": "lazada",
+      "name": "Lazada",
+      "root_domains": [
+        "lazada.vn", "lazada.com.my", "lazada.sg", "lazada.co.id", "lazada.co.th", "lazada.com.ph"
+      ],
+      "category": "E-Commerce (Southeast Asia)",
+      "reason": "Hệ thống sàn thương mại điện tử trực thuộc tập đoàn Alibaba tại ASEAN."
+    },
+    {
+      "id": "tiki",
+      "name": "Tiki",
+      "root_domains": ["tiki.vn", "tikicdn.com"],
+      "category": "E-Commerce (Vietnam)",
+      "reason": "Nền tảng thương mại điện tử chính thống của Việt Nam."
+    },
+    {
+      "id": "sendo",
+      "name": "Sendo",
+      "root_domains": ["sendo.vn"],
+      "category": "E-Commerce (Vietnam)",
+      "reason": "Sàn thương mại điện tử thuộc tập đoàn FPT Việt Nam."
+    },
+    {
+      "id": "chotot",
+      "name": "Chợ Tốt",
+      "root_domains": ["chotot.com", "chotot.vn"],
+      "category": "Classifieds & Marketplace (Vietnam)",
+      "reason": "Cổng thông tin rao vặt và mua bán trực tuyến uy tín tại Việt Nam."
+    },
+    {
+      "id": "grab_gojek",
+      "name": "Grab & Gojek",
+      "root_domains": ["grab.com", "gojek.com", "goride.com", "goto.com"],
+      "category": "Ride-hailing & On-Demand Delivery (Southeast Asia)",
+      "reason": "Ứng dụng gọi xe và giao vận đa phương tiện hàng đầu ASEAN."
+    },
+    {
+      "id": "asean_major_banks",
+      "name": "ASEAN Crucial Banking Institutions",
+      "root_domains": [
+        "vietcombank.com.vn", "vietinbank.vn", "bidv.com.vn", "agribank.com.vn",
+        "techcombank.com.vn", "techcombank.com", "acb.com.vn", "mbbank.com.vn",
+        "vpbank.com.vn", "tpbank.com.vn", "sacombank.com.vn", "hdbank.com.vn",
+        "vib.com.vn", "shb.com.vn", "lpbank.com.vn", "msb.com.vn", "seabank.com.vn",
+        "ocb.com.vn", "eximbank.com.vn", "bacabank.com.vn", "namabank.com.vn",
+        "maybank2u.com.my", "maybank.com", "maybank.com.my",
+        "cimbclicks.com.my", "cimb.com.my", "cimb.com", "cimbniaga.co.id", "cimbthai.com",
+        "publicbank.com.my", "pbebank.com", "pbenterprise.com",
+        "rhbgroup.com", "rhbgroup.com.my", "hlb.com.my", "hongleongconnect.my",
+        "ambank.com.my", "affinbank.com.my", "bankislam.com.my", "bsn.com.my", "alliancebank.com.my",
+        "dbs.com.sg", "dbs.com", "posb.com.sg", "ocbc.com", "uob.com.sg", "uobgroup.com",
+        "bca.co.id", "klikbca.com", "bankmandiri.co.id", "bri.co.id", "bni.co.id",
+        "scb.co.th", "kasikornbank.com", "bangkokbank.com", "krungthai.com", "ttb.co.th",
+        "bdo.com.ph", "bpi.com.ph", "metrobank.com.ph", "landbank.com", "unionbankph.com"
+      ],
+      "category": "Banking & Financial Services (ASEAN)",
+      "reason": "Các ngân hàng thương mại và định chế tài chính trọng yếu quốc gia."
+    },
+    {
+      "id": "payment_gateways",
+      "name": "Authorized Payment Gateways & E-Wallets",
+      "root_domains": [
+        "vnpay.vn", "onepay.vn", "stripe.com", "paypal.com",
+        "ipay88.com", "billplz.com", "curlec.com", "payos.vn",
+        "momo.vn", "zalopay.vn", "zalopay.com.vn", "viettelmoney.vn", "viettelpay.vn",
+        "touchngo.com.my", "tngdigital.com.my", "boost-my.com", "bigpayme.com",
+        "dana.id", "ovo.id", "gopay.co.id", "linkaja.id",
+        "truemoney.com", "gcash.com", "maya.ph"
+      ],
+      "category": "Payment Processing & E-Wallets (Regional & Global)",
+      "reason": "Cổng trung gian thanh toán và ví điện tử được cấp phép chính thức."
+    },
+    {
+      "id": "asean_sovereign_gov",
+      "name": "Sovereign Government Portals & Public Services",
+      "root_domains": [
+        "chinhphu.vn", "vietnam.gov.vn", "dichvucong.gov.vn", "vneid.gov.vn", "baohiemxahoi.gov.vn",
+        "gdt.gov.vn", "customs.gov.vn", "mps.gov.vn", "bca.gov.vn", "sbv.gov.vn",
+        "malaysia.gov.my", "mygov.malaysia.gov.my", "go.gov.my", "digital.gov.my", "data.gov.my", "bnm.gov.my",
+        "gov.sg", "go.gov.sg", "singpass.gov.sg", "cpf.gov.sg", "iras.gov.sg", "mas.gov.sg",
+        "indonesia.go.id", "kominfo.go.id", "kemkes.go.id", "kemenkeu.go.id", "bi.go.id",
+        "thailand.go.th", "thaigov.go.th", "bot.or.th",
+        "gov.ph", "dict.gov.ph", "bsp.gov.ph"
+      ],
+      "category": "Public Administration & Sovereign Services (ASEAN)",
+      "reason": "Cổng thông tin điện tử, cơ quan quản lý và dịch vụ hành chính công quốc gia."
+    },
+    {
+      "id": "asean_national_universities",
+      "name": "Flagship Higher Education Institutions",
+      "root_domains": [
+        "vnu.edu.vn", "vnuhcm.edu.vn", "hust.edu.vn", "hcmut.edu.vn", "neu.edu.vn",
+        "ftu.edu.vn", "ueh.edu.vn", "uit.edu.vn", "rmit.edu.vn", "vinuni.edu.vn", "fpt.edu.vn",
+        "um.edu.my", "ukm.edu.my", "usm.edu.my", "utm.edu.my", "upm.edu.my",
+        "uum.edu.my", "ums.edu.my", "unimas.edu.my", "sunway.edu.my", "taylor.edu.my", "oum.edu.my",
+        "nus.edu.sg", "ntu.edu.sg", "smu.edu.sg", "sutd.edu.sg",
+        "ui.ac.id", "itb.ac.id", "ugm.ac.id", "unair.ac.id",
+        "chula.ac.th", "mahidol.ac.th", "ku.ac.th",
+        "up.edu.ph", "dlsu.edu.ph", "ateneo.edu", "ust.edu.ph"
+      ],
+      "category": "Higher Education & Research (ASEAN)",
+      "reason": "Hệ thống các trường đại học quốc gia và viện nghiên cứu hàng đầu khu vực."
+    },
+    {
+      "id": "mainstream_media_vn",
+      "name": "Mainstream Press & News (Vietnam)",
+      "root_domains": [
+        "vnexpress.net", "tuoitre.vn", "thanhnien.vn", "dantri.com.vn",
+        "vietnamnet.vn", "vtv.vn", "vov.vn", "laodong.vn", "cand.com.vn",
+        "nhandan.vn", "tienphong.vn", "24h.com.vn", "cafef.vn", "cafebiz.vn",
+        "znews.vn", "zingnews.vn", "vneconomy.vn"
+      ],
+      "category": "Journalism & Media (Vietnam)",
+      "reason": "Cơ quan báo chí chính thống và đài truyền hình quốc gia Việt Nam."
+    },
+    {
+      "id": "mainstream_media_asean",
+      "name": "Mainstream Press & News (ASEAN & Global)",
+      "root_domains": [
+        "thestar.com.my", "malaymail.com", "nst.com.my", "straitstimes.com",
+        "channelnewsasia.com", "thejakartapost.com", "kompas.com", "detik.com",
+        "bangkokpost.com", "inquirer.net", "philstar.com",
+        "bbc.com", "reuters.com", "bloomberg.com", "cnn.com", "apnews.com", "nytimes.com"
+      ],
+      "category": "Journalism & Media (International)",
+      "reason": "Các hãng thông tấn và cơ quan báo chí uy tín hàng đầu khu vực và quốc tế."
+    },
+    {
+      "id": "telecom_providers",
+      "name": "Major Telecommunications Providers",
+      "root_domains": [
+        "viettel.vn", "vietteltelecom.vn", "vnpt.com.vn", "mobifone.vn", "fpt.vn",
+        "maxis.com.my", "celcomdigi.com", "unifi.com.my", "singtel.com",
+        "telkomsel.com", "indosatooredoo.com", "ais.th", "true.th", "smart.com.ph", "globe.com.ph"
+      ],
+      "category": "Telecommunications & ISP (ASEAN)",
+      "reason": "Tập đoàn viễn thông và nhà mạng Internet quốc gia."
+    }
+  ]
+}

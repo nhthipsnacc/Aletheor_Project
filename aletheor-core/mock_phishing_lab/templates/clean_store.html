@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Kopi Artisan & Specialty Coffee Roasters | Penang Roastery</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #faf8f5;
+      color: #2b2621;
+      line-height: 1.6;
+    }
+    header {
+      background: #241c15;
+      color: #f7ede2;
+      padding: 20px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    nav a {
+      color: #dfcfbe;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 14px;
+    }
+    nav a:hover { color: #fff; }
+    .hero {
+      padding: 60px 48px;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: 38px;
+      margin-bottom: 16px;
+      color: #1f1812;
+    }
+    .hero p {
+      font-size: 16px;
+      color: #63574c;
+      margin-bottom: 32px;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto 48px;
+      padding: 0 24px;
+    }
+    .product-card {
+      background: #fff;
+      border: 1px solid #ebdcd0;
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+    }
+    .product-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .price {
+      font-weight: 700;
+      color: #8c532b;
+      margin-bottom: 12px;
+    }
+    .contact-section {
+      background: #efe7dd;
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .contact-box {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    input[type="email"], textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d5c3b1;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    button {
+      background: #8c532b;
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #6b3d1d; }
+    footer {
+      background: #241c15;
+      color: #a49485;
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">THE KOPI ARTISAN</div>
+    <nav>
+      <a href="#about">Our Story</a>
+      <a href="#menu">Roasts</a>
+      <a href="#locations">Cafes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Locally Roasted, Ethically Sourced</h1>
+      <p>Discover single-origin Arabica and Robusta beans hand-selected from micro-lots across Southeast Asia and roasted daily in small batches.</p>
+    </section>
+
+    <section class="products" id="menu">
+      <div class="product-card">
+        <h3>Sumatra Mandheling</h3>
+        <p class="price">RM 38.00 / 250g</p>
+        <p style="font-size:13px; color:#666;">Earthy, dark chocolate, spicy cedar notes with low acidity.</p>
+      </div>
+      <div class="product-card">
+        <h3>Da Lat Highlands Peaberry</h3>
+        <p class="price">RM 42.00 / 250g</p>
+        <p style="font-size:13px; color:#666;">Bright citrus aromatics, honey finish, roasted medium-light.</p>
+      </div>
+      <div class="product-card">
+        <h3>Sabah Ranau Micro-Lot</h3>
+        <p class="price">RM 46.00 / 250g</p>
+        <p style="font-size:13px; color:#666;">Tropical fruits, brown sugar sweetness, floral aroma.</p>
+      </div>
+    </section>
+
+    <!-- Legitimate local newsletter form with clean relative action -->
+    <section class="contact-section" id="contact">
+      <div class="contact-box">
+        <h2 style="margin-bottom: 8px;">Join the Roastery Club</h2>
+        <p style="font-size: 13px; color: #63574c; margin-bottom: 20px;">
+          Subscribe for monthly brewing guides and secret discount codes.
+        </p>
+        <form action="/clean-cafe" method="POST">
+          <input type="email" name="customer_email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 The Kopi Artisan Roastery Sdn Bhd. All rights reserved.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,756 @@
+/*
+ * ### File: extension/popup/popup.css
+ * ALETHEOR AI SHIELD — Enterprise Popup Design
+ * Supports Automatic Light / Dark Theme via System Preference (prefers-color-scheme).
+ * Features Clean Modern Cybersecurity Aesthetics, Emerald/Teal Brand Accents,
+ * SVG Radial Trust Gauge, and 4-Tier Inspection Matrix.
+ */
+
+/* ==========================================================================
+   1. CSS VARIABLES — LIGHT THEME (DEFAULT)
+   ========================================================================== */
+:root {
+  /* Surface & Canvas */
+  --bg-canvas: #F4F6F9;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F8FAFC;
+  --bg-subtle: #EDF2F7;
+  --bg-subtle-border: #E2E8F0;
+  --divider: #E2E8F0;
+
+  /* Typography */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --text-inverse: #FFFFFF;
+
+  /* Brand & Accents */
+  --brand-primary: #00A88E;
+  --brand-gradient: linear-gradient(135deg, #00A88E 0%, #00C49F 100%);
+  --brand-subtle-bg: rgba(0, 168, 142, 0.08);
+  --brand-border: rgba(0, 168, 142, 0.25);
+
+  /* Status Colors */
+  --safe-color: #00A88E;
+  --safe-bg: rgba(0, 168, 142, 0.10);
+  --safe-border: rgba(0, 168, 142, 0.30);
+  --safe-glow: rgba(0, 168, 142, 0.20);
+
+  --warning-color: #D97706;
+  --warning-bg: rgba(217, 119, 6, 0.10);
+  --warning-border: rgba(217, 119, 6, 0.30);
+  --warning-glow: rgba(217, 119, 6, 0.20);
+
+  --danger-color: #DC2626;
+  --danger-bg: rgba(220, 38, 38, 0.08);
+  --danger-border: rgba(220, 38, 38, 0.30);
+  --danger-glow: rgba(220, 38, 38, 0.25);
+
+  /* Shadows & Radius */
+  --card-radius: 12px;
+  --button-radius: 10px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.06);
+
+  /* Gauge Track */
+  --gauge-track: #E2E8F0;
+}
+
+/* ==========================================================================
+   2. CSS VARIABLES — DARK THEME (AUTOMATIC SYSTEM ADAPTATION)
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Surface & Canvas */
+    --bg-canvas: #0B0F17;
+    --bg-card: #131B26;
+    --bg-card-hover: #192332;
+    --bg-subtle: #1C2736;
+    --bg-subtle-border: #253346;
+    --divider: #1E293B;
+
+    /* Typography */
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    --text-inverse: #0B0F17;
+
+    /* Brand & Accents */
+    --brand-primary: #00C49F;
+    --brand-gradient: linear-gradient(135deg, #00C49F 0%, #00E676 100%);
+    --brand-subtle-bg: rgba(0, 196, 159, 0.12);
+    --brand-border: rgba(0, 196, 159, 0.35);
+
+    /* Status Colors */
+    --safe-color: #00E676;
+    --safe-bg: rgba(0, 230, 118, 0.12);
+    --safe-border: rgba(0, 230, 118, 0.40);
+    --safe-glow: rgba(0, 230, 118, 0.30);
+
+    --warning-color: #F59E0B;
+    --warning-bg: rgba(245, 158, 11, 0.12);
+    --warning-border: rgba(245, 158, 11, 0.40);
+    --warning-glow: rgba(245, 158, 11, 0.30);
+
+    --danger-color: #EF4444;
+    --danger-bg: rgba(239, 68, 68, 0.14);
+    --danger-border: rgba(239, 68, 68, 0.45);
+    --danger-glow: rgba(239, 68, 68, 0.35);
+
+    /* Shadows & Radius */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.45);
+
+    /* Gauge Track */
+    --gauge-track: #1E293B;
+  }
+}
+
+/* ==========================================================================
+   3. BASE RESET & CONTAINER LAYOUT
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 375px;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+.popup-wrapper {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   4. TOP HEADER BAR
+   ========================================================================== */
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 4px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo-container {
+  width: 32px;
+  height: 32px;
+  background: var(--brand-subtle-bg);
+  border: 1px solid var(--brand-border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-logo {
+  width: 18px;
+  height: 18px;
+  fill: var(--brand-primary);
+}
+
+.brand-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.brand-name {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--text-primary);
+}
+
+.brand-edition {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--brand-primary);
+}
+
+.brand-sub {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.status-indicator-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--safe-bg);
+  border: 1px solid var(--safe-border);
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--safe-color);
+}
+
+.status-pulse-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--safe-color);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--safe-color);
+  animation: aletheorPulse 2s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   5. TARGET DOMAIN CARD
+   ========================================================================== */
+.target-card {
+  background: var(--bg-card);
+  border: 1px solid var(--bg-subtle-border);
+  border-radius: var(--card-radius);
+  padding: 10px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.target-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.target-subtitle {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.ssl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  background: var(--bg-subtle);
+  border-radius: 12px;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.ssl-icon {
+  width: 10px;
+  height: 10px;
+  fill: currentColor;
+}
+
+.target-domain {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   6. HERO STATUS & RADIAL GAUGE CARD
+   ========================================================================== */
+.hero-status-card {
+  background: var(--bg-card);
+  border: 1px solid var(--bg-subtle-border);
+  border-radius: var(--card-radius);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s ease;
+}
+
+.gauge-container {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radial-gauge {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.gauge-bg {
+  fill: none;
+  stroke: var(--gauge-track);
+  stroke-width: 7;
+}
+
+.gauge-bar {
+  fill: none;
+  stroke: var(--brand-primary);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 251.32;
+  stroke-dashoffset: 251.32;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.4s ease;
+}
+
+.gauge-center-content {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.gauge-score {
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--brand-primary);
+  transition: color 0.4s ease;
+}
+
+.gauge-score-sub {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.status-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.verdict-tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  border-radius: 16px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--bg-subtle-border);
+  transition: all 0.3s ease;
+}
+
+.verdict-tag.safe {
+  background: var(--safe-bg);
+  color: var(--safe-color);
+  border-color: var(--safe-border);
+  box-shadow: 0 0 10px var(--safe-glow);
+}
+
+.verdict-tag.warning {
+  background: var(--warning-bg);
+  color: var(--warning-color);
+  border-color: var(--warning-border);
+  box-shadow: 0 0 10px var(--warning-glow);
+}
+
+.verdict-tag.danger {
+  background: var(--danger-bg);
+  color: var(--danger-color);
+  border-color: var(--danger-border);
+  box-shadow: 0 0 12px var(--danger-glow);
+}
+
+.verdict-summary {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   7. 4-TIER MATRIX SECTION
+   ========================================================================== */
+.tier-matrix-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.section-heading {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.tier-matrix-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.tier-card {
+  background: var(--bg-card);
+  border: 1px solid var(--bg-subtle-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tier-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-hover);
+}
+
+.tier-icon-wrapper {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tier-icon {
+  width: 14px;
+  height: 14px;
+  fill: var(--text-secondary);
+}
+
+.tier-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tier-name {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tier-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-top: 1px;
+}
+
+.tier-badge.pass {
+  color: var(--safe-color);
+}
+
+.tier-badge.warn {
+  color: var(--warning-color);
+}
+
+.tier-badge.fail {
+  color: var(--danger-color);
+}
+
+/* ==========================================================================
+   7.5. ML DECISION METHODS & ATTRIBUTIONS SECTION
+   ========================================================================== */
+.ml-methods-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ml-methods-list {
+  background: var(--bg-card);
+  border: 1px solid var(--bg-subtle-border);
+  border-radius: var(--card-radius);
+  padding: 10px;
+  max-height: 130px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: var(--shadow-sm);
+}
+
+.ml-methods-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ml-methods-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ml-methods-list::-webkit-scrollbar-thumb {
+  background: var(--bg-subtle-border);
+  border-radius: 4px;
+}
+
+.ml-method-item {
+  background: var(--bg-subtle);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-left: 3px solid var(--brand-primary);
+  transition: all 0.2s ease;
+}
+
+.ml-method-item.critical {
+  border-left-color: var(--danger-color);
+  background: var(--danger-bg);
+}
+
+.ml-method-item.high {
+  border-left-color: var(--warning-color);
+  background: var(--warning-bg);
+}
+
+.ml-method-item.clean {
+  border-left-color: var(--safe-color);
+  background: var(--safe-bg);
+}
+
+.ml-method-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ml-method-name {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.ml-method-severity {
+  font-size: 8.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--text-secondary);
+}
+
+@media (prefers-color-scheme: dark) {
+  .ml-method-severity {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.ml-method-severity.critical {
+  background: var(--danger-color);
+  color: #FFFFFF;
+}
+
+.ml-method-severity.high {
+  background: var(--warning-color);
+  color: #FFFFFF;
+}
+
+.ml-method-severity.clean {
+  background: var(--safe-color);
+  color: #FFFFFF;
+}
+
+.ml-method-detail {
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.ml-methods-placeholder {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+  padding: 8px 0;
+}
+
+/* ==========================================================================
+   8. DIAGNOSTICS PANEL (XAI ROOTS)
+   ========================================================================== */
+.diagnostics-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.diagnostics-list {
+  background: var(--bg-card);
+  border: 1px solid var(--bg-subtle-border);
+  border-radius: var(--card-radius);
+  padding: 10px;
+  max-height: 110px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.diagnostics-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.diagnostics-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.diagnostics-list::-webkit-scrollbar-thumb {
+  background: var(--bg-subtle-border);
+  border-radius: 4px;
+}
+
+.diagnostic-item {
+  background: var(--bg-subtle);
+  border-left: 3px solid var(--brand-primary);
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.diagnostic-item.danger {
+  border-left-color: var(--danger-color);
+  background: var(--danger-bg);
+}
+
+.diagnostic-badge-tag {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.06);
+  margin-right: 4px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  .diagnostic-badge-tag {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.diagnostics-placeholder {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+  padding: 8px 0;
+}
+
+/* ==========================================================================
+   9. POPUP ACTION FOOTER
+   ========================================================================== */
+.popup-action-footer {
+  border-top: 1px solid var(--divider);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-button-rescan {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--brand-primary);
+  border: 1px solid var(--brand-primary);
+  color: #FFFFFF;
+  padding: 9px 16px;
+  border-radius: var(--button-radius);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 168, 142, 0.25);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.action-button-rescan:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 168, 142, 0.35);
+}
+
+.action-button-rescan:active {
+  transform: translateY(0);
+}
+
+.button-icon {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.privacy-compliance-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.5px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.compliance-icon {
+  width: 10px;
+  height: 10px;
+  fill: currentColor;
+}
+
+/* ==========================================================================
+   10. ANIMATIONS
+   ========================================================================== */
+@keyframes aletheorPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}

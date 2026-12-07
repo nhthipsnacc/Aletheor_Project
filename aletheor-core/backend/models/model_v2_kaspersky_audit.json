@@ -1,0 +1,74 @@
+{
+  "model_architecture": "LightGBM GBDT + Isotonic Regression",
+  "feature_dimension": 120,
+  "asymmetric_cost_fp_multiplier": 5.0,
+  "dataset_split": {
+    "train_samples": 188,
+    "val_samples": 33,
+    "test_samples": 28,
+    "holdout_samples": 17,
+    "total_samples": 266
+  },
+  "metrics": {
+    "roc_auc_val": 1.0,
+    "roc_auc_test": 1.0,
+    "roc_auc_holdout": 1.0,
+    "brier_score_test": 0.0,
+    "brier_score_holdout": 0.0,
+    "optimal_threshold": 0.5,
+    "test_confusion_matrix": {
+      "TN": 14,
+      "FP": 0,
+      "FN": 0,
+      "TP": 14
+    },
+    "holdout_confusion_matrix": {
+      "TN": 11,
+      "FP": 0,
+      "FN": 0,
+      "TP": 6
+    },
+    "false_positive_rate_test": 0.0,
+    "recall_test": 1.0,
+    "precision_test": 1.0,
+    "f1_score_test": 1.0
+  },
+  "pass_criteria": {
+    "roc_auc_ge_0990": true,
+    "fpr_zero_false_positive": true,
+    "brier_score_lt_0015": true,
+    "verdict": "PASSED"
+  },
+  "top_feature_importances": {
+    "shannon_entropy_domain": 0.08683602771362586,
+    "dom_total_nodes": 0.06882217090069284,
+    "brand_visual_disparity_score": 0.06397228637413395,
+    "url_length": 0.058660508083140876,
+    "shannon_entropy_url": 0.055196304849884525,
+    "cert_valid_days": 0.05450346420323326,
+    "domain_length": 0.05103926096997691,
+    "min_damerau_levenshtein_brand_sim": 0.04133949191685912,
+    "svg_cloaking_count": 0.036720554272517324,
+    "letter_ratio_url": 0.033718244803695153,
+    "dom_depth_max": 0.03348729792147806,
+    "text_to_html_ratio": 0.03210161662817552,
+    "title_word_count": 0.03187066974595843,
+    "shannon_entropy_path": 0.029330254041570438,
+    "subdomain_length": 0.025173210161662816,
+    "logo_image_count": 0.023325635103926098,
+    "count_dots": 0.021478060046189375,
+    "is_free_ssl": 0.019861431870669747,
+    "title_entropy": 0.018937644341801386,
+    "path_length": 0.017782909930715934,
+    "vowel_consonant_ratio_domain": 0.015473441108545035,
+    "title_length": 0.014318706697459584,
+    "external_image_ratio": 0.013394919168591224,
+    "cert_is_ev_ov": 0.012933025404157044,
+    "shannon_entropy_subdomain": 0.011085450346420323,
+    "digit_ratio_url": 0.010392609699769052,
+    "external_script_ratio": 0.009699769053117783,
+    "has_custom_favicon": 0.009237875288683603,
+    "external_stylesheet_ratio": 0.009006928406466512,
+    "sensitive_input_density": 0.008545034642032332
+  }
+}

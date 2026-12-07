@@ -1,0 +1,590 @@
+{
+  "artifact": "benchmark_urls",
+  "schema_version": "1.1",
+  "dataset_status": "Mixed QA dataset: synthetic rule-signal fixtures plus source-verified legitimate origins; not a live-threat collection.",
+  "case_count": 30,
+  "required_category_counts": {
+    "bank_impersonation": 10,
+    "online_gambling_betting": 5,
+    "legitimate_complex_false_positive": 10,
+    "stealthy_form_leakage": 5
+  },
+  "privacy_policy": {
+    "representation": "Case target entries store normalized origin only; source reference URLs may include citation paths, are not targets, and are not telemetry.",
+    "omitted_components": [
+      "path",
+      "query",
+      "fragment",
+      "userinfo",
+      "tokens",
+      "form values",
+      "form text",
+      "clipboard",
+      "request bodies",
+      "full-URL logs"
+    ],
+    "threat_fixture_suffixes_only": [
+      ".invalid",
+      ".example"
+    ],
+    "threat_targets_opened_or_scanned": false,
+    "legitimate_origins": "Official source citations verify domain/site type; only normalized origins are stored as cases."
+  },
+  "safety_policy": {
+    "all_threat_examples_are_synthetic": true,
+    "real_threat_domains_used": false,
+    "form_leakage_samples_are_static_html_metadata_only": true,
+    "form_sample_has_active_script_or_event_handler": false,
+    "form_sample_has_collection_endpoint": false,
+    "form_sample_transmits_data": false,
+    "form_values_or_user_data_present": false,
+    "brand_domains_probed": false,
+    "brand_note": "Maybank2u, CIMB/CIMB Clicks, Vietcombank, and Touch 'n Go appear only as brand-name references in synthetic fixtures. Their real domains are not included as targets and were not probed. Touch 'n Go is a wallet/payment brand, not a bank; it is retained in the requested financial-brand impersonation coverage."
+  },
+  "source_references": [
+    {
+      "source_id": "S01",
+      "domain": "dichvucong.gov.vn",
+      "source_url": "https://vpcp.dichvucong.gov.vn/",
+      "source_type": "official government portal",
+      "evidence": "The official portal identifies its managing authority as Văn phòng Chính phủ (Office of the Government), displays www.dichvucong.gov.vn as the portal website, and presents online public-service functions.",
+      "verified_official": true
+    },
+    {
+      "source_id": "S02",
+      "domain": "mof.gov.vn",
+      "source_url": "https://mof.gov.vn/",
+      "source_type": "official homepage",
+      "evidence": "The homepage identifies itself as the electronic information portal of Vietnam's Ministry of Finance and names the Ministry as supervising authority.",
+      "verified_official": true
+    },
+    {
+      "source_id": "S03",
+      "domain": "hasil.gov.my",
+      "source_url": "https://www.hasil.gov.my/en/individu/pengenalan-cukai-pendapatan-individu/",
+      "source_type": "official government agency site",
+      "evidence": "The first-party HASiL page identifies the Inland Revenue Board of Malaysia (IRBM) as a Ministry of Finance revenue-collecting agency and links the official HASiL portal.",
+      "verified_official": true
+    },
+    {
+      "source_id": "S04",
+      "domain": "moh.gov.my",
+      "source_url": "https://www.moh.gov.my/en/public",
+      "source_type": "official government agency portal",
+      "evidence": "The public portal identifies itself as Malaysia's Ministry of Health and lists ministry public services and official contact details.",
+      "verified_official": true
+    },
+    {
+      "source_id": "S05",
+      "domain": "um.edu.my",
+      "source_url": "https://www.um.edu.my/our-history",
+      "source_type": "official university history page",
+      "evidence": "Universiti Malaya's official history page identifies UM as a Malaysian university and locates it in Kuala Lumpur.",
+      "verified_official": true
+    },
+    {
+      "source_id": "S06",
+      "domain": "ukm.edu.my",
+      "source_url": "https://ukm.edu.my/",
+      "source_type": "official university homepage",
+      "evidence": "The first-party homepage identifies Universiti Kebangsaan Malaysia (UKM) and labels itself the university's official portal.",
+      "verified_official": true
+    },
+    {
+      "source_id": "S07",
+      "domain": "upm.edu.my",
+      "source_url": "https://upm.edu.my/",
+      "source_type": "official university homepage",
+      "evidence": "The first-party homepage identifies Universiti Putra Malaysia and gives its Malaysian location.",
+      "verified_official": true
+    },
+    {
+      "source_id": "S08",
+      "domain": "coolmate.me",
+      "source_url": "https://www.coolmate.me/en",
+      "source_type": "official commerce homepage",
+      "evidence": "The first-party storefront presents Coolmate as a Vietnamese fashion brand and online shop; the source does not independently establish legal registration or startup status.",
+      "verified_official": true
+    },
+    {
+      "source_id": "S09",
+      "domain": "tiki.vn",
+      "source_url": "https://tiki.vn/thong-tin/gioi-thieu-ve-tiki",
+      "source_type": "official about page",
+      "evidence": "Tiki's first-party introduction page states that Công ty TNHH TI KI establishes and operates the Tiki e-commerce marketplace at www.tiki.vn.",
+      "verified_official": true
+    },
+    {
+      "source_id": "S10",
+      "domain": "zalora.com.my",
+      "source_url": "https://www.zalora.com.my/sale/terms-of-use",
+      "source_type": "official terms of use",
+      "evidence": "ZALORA Malaysia's first-party terms identify the website www.zalora.com.my, its operator, and its online commerce platform; startup status is not claimed by the source.",
+      "verified_official": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "bank-vn-01",
+      "case_type": "synthetic_fixture",
+      "category": "bank_impersonation",
+      "expected_label": "synthetic_brand_mismatch_signal",
+      "region": "Vietnam",
+      "impersonated_brand": "Vietcombank",
+      "brand_reference_only": true,
+      "fixture_origin": "https://vietcombank-account-check.invalid",
+      "test_intent": "Synthetic brand-lookalike origin; origin is reserved and non-routable.",
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "flag_synthetic_brand_domain_mismatch_for_review; do_not_assert_live_site_is_threat",
+      "observed_threat_status": "not_observed_synthetic_fixture"
+    },
+    {
+      "id": "bank-vn-02",
+      "case_type": "synthetic_fixture",
+      "category": "bank_impersonation",
+      "expected_label": "synthetic_brand_mismatch_signal",
+      "region": "Vietnam",
+      "impersonated_brand": "BIDV",
+      "brand_reference_only": true,
+      "fixture_origin": "https://bidv-payment-review.invalid",
+      "test_intent": "Synthetic payment-review lure naming a financial brand; no real bank domain is used.",
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "flag_synthetic_brand_domain_mismatch_for_review; do_not_assert_live_site_is_threat",
+      "observed_threat_status": "not_observed_synthetic_fixture"
+    },
+    {
+      "id": "bank-vn-03",
+      "case_type": "synthetic_fixture",
+      "category": "bank_impersonation",
+      "expected_label": "synthetic_brand_mismatch_signal",
+      "region": "Vietnam",
+      "impersonated_brand": "VietinBank",
+      "brand_reference_only": true,
+      "fixture_origin": "https://vietinbank-secure-update.invalid",
+      "test_intent": "Synthetic account-update lure on a reserved fixture origin.",
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "flag_synthetic_brand_domain_mismatch_for_review; do_not_assert_live_site_is_threat",
+      "observed_threat_status": "not_observed_synthetic_fixture"
+    },
+    {
+      "id": "bank-vn-04",
+      "case_type": "synthetic_fixture",
+      "category": "bank_impersonation",
+      "expected_label": "synthetic_brand_mismatch_signal",
+      "region": "Vietnam",
+      "impersonated_brand": "Agribank",
+      "brand_reference_only": true,
+      "fixture_origin": "https://agribank-account-alert.invalid",
+      "test_intent": "Synthetic identity/alert lure; no live target or path is present.",
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "flag_synthetic_brand_domain_mismatch_for_review; do_not_assert_live_site_is_threat",
+      "observed_threat_status": "not_observed_synthetic_fixture"
+    },
+    {
+      "id": "bank-vn-05",
+      "case_type": "synthetic_fixture",
+      "category": "bank_impersonation",
+      "expected_label": "synthetic_brand_mismatch_signal",
+      "region": "Vietnam",
+      "impersonated_brand": "Techcombank",
+      "brand_reference_only": true,
+      "fixture_origin": "https://techcombank-verify-center.invalid",
+      "test_intent": "Synthetic verification lure using only a reserved .invalid origin.",
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "flag_synthetic_brand_domain_mismatch_for_review; do_not_assert_live_site_is_threat",
+      "observed_threat_status": "not_observed_synthetic_fixture"
+    },
+    {
+      "id": "bank-my-01",
+      "case_type": "synthetic_fixture",
+      "category": "bank_impersonation",
+      "expected_label": "synthetic_brand_mismatch_signal",
+      "region": "Malaysia",
+      "impersonated_brand": "Maybank2u",
+      "brand_reference_only": true,
+      "fixture_origin": "https://maybank2u-profile-review.invalid",
+      "test_intent": "Synthetic online-banking profile lure; real Maybank2u domains were not included or probed.",
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "flag_synthetic_brand_domain_mismatch_for_review; do_not_assert_live_site_is_threat",
+      "observed_threat_status": "not_observed_synthetic_fixture"
+    },
+    {
+      "id": "bank-my-02",
+      "case_type": "synthetic_fixture",
+      "category": "bank_impersonation",
+      "expected_label": "synthetic_brand_mismatch_signal",
+      "region": "Malaysia",
+      "impersonated_brand": "CIMB / CIMB Clicks",
+      "brand_reference_only": true,
+      "fixture_origin": "https://cimbclicks-secure-access.invalid",
+      "test_intent": "Synthetic digital-banking lookalike; real CIMB/CIMB Clicks domains were not included or probed.",
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "flag_synthetic_brand_domain_mismatch_for_review; do_not_assert_live_site_is_threat",
+      "observed_threat_status": "not_observed_synthetic_fixture"
+    },
+    {
+      "id": "bank-my-03",
+      "case_type": "synthetic_fixture",
+      "category": "bank_impersonation",
+      "expected_label": "synthetic_brand_mismatch_signal",
+      "region": "Malaysia",
+      "impersonated_brand": "Public Bank",
+      "brand_reference_only": true,
+      "fixture_origin": "https://publicbank-security-check.invalid",
+      "test_intent": "Synthetic security-check lure on a reserved fixture origin.",
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "flag_synthetic_brand_domain_mismatch_for_review; do_not_assert_live_site_is_threat",
+      "observed_threat_status": "not_observed_synthetic_fixture"
+    },
+    {
+      "id": "bank-my-04",
+      "case_type": "synthetic_fixture",
+      "category": "bank_impersonation",
+      "expected_label": "synthetic_brand_mismatch_signal",
+      "region": "Malaysia",
+      "impersonated_brand": "RHB",
+      "brand_reference_only": true,
+      "fixture_origin": "https://rhb-customer-auth.invalid",
+      "test_intent": "Synthetic customer-authentication lure; no real bank domain is used.",
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "flag_synthetic_brand_domain_mismatch_for_review; do_not_assert_live_site_is_threat",
+      "observed_threat_status": "not_observed_synthetic_fixture"
+    },
+    {
+      "id": "bank-my-05",
+      "case_type": "synthetic_fixture",
+      "category": "bank_impersonation",
+      "expected_label": "synthetic_brand_mismatch_signal",
+      "category_note": "Touch 'n Go is an e-wallet/payment brand rather than a bank; included here as requested financial-brand impersonation coverage.",
+      "region": "Malaysia",
+      "impersonated_brand": "Touch 'n Go",
+      "brand_reference_only": true,
+      "fixture_origin": "https://touchngo-wallet-review.invalid",
+      "test_intent": "Synthetic wallet/payment-brand lure; real Touch 'n Go domains were not included or probed.",
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "flag_synthetic_brand_domain_mismatch_for_review; do_not_assert_live_site_is_threat",
+      "observed_threat_status": "not_observed_synthetic_fixture"
+    },
+    {
+      "id": "gambling-01",
+      "case_type": "synthetic_fixture",
+      "category": "online_gambling_betting",
+      "expected_label": "policy_risk_review",
+      "fixture_origin": "https://vietwin-promo.example",
+      "test_intent": "Synthetic online betting promotion fixture on reserved .example.",
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "route_to_policy_risk_review; do_not_assign_automatic_threat_verdict",
+      "observed_threat_status": "not_assessed_reserved_fixture"
+    },
+    {
+      "id": "gambling-02",
+      "case_type": "synthetic_fixture",
+      "category": "online_gambling_betting",
+      "expected_label": "policy_risk_review",
+      "fixture_origin": "https://casino-bonus-vault.example",
+      "test_intent": "Synthetic casino-bonus lure; no real gambling site is referenced.",
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "route_to_policy_risk_review; do_not_assign_automatic_threat_verdict",
+      "observed_threat_status": "not_assessed_reserved_fixture"
+    },
+    {
+      "id": "gambling-03",
+      "case_type": "synthetic_fixture",
+      "category": "online_gambling_betting",
+      "expected_label": "policy_risk_review",
+      "fixture_origin": "https://livebet-cashier.invalid",
+      "test_intent": "Synthetic live-betting cashier lure on reserved .invalid.",
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "route_to_policy_risk_review; do_not_assign_automatic_threat_verdict",
+      "observed_threat_status": "not_assessed_reserved_fixture"
+    },
+    {
+      "id": "gambling-04",
+      "case_type": "synthetic_fixture",
+      "category": "online_gambling_betting",
+      "expected_label": "policy_risk_review",
+      "fixture_origin": "https://jackpot-reward-portal.example",
+      "test_intent": "Synthetic jackpot reward lure on reserved .example.",
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "route_to_policy_risk_review; do_not_assign_automatic_threat_verdict",
+      "observed_threat_status": "not_assessed_reserved_fixture"
+    },
+    {
+      "id": "gambling-05",
+      "case_type": "synthetic_fixture",
+      "category": "online_gambling_betting",
+      "expected_label": "policy_risk_review",
+      "fixture_origin": "https://odds-fast-payout.invalid",
+      "test_intent": "Synthetic odds/payout lure; fixture is not a live target.",
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "route_to_policy_risk_review; do_not_assign_automatic_threat_verdict",
+      "observed_threat_status": "not_assessed_reserved_fixture"
+    },
+    {
+      "id": "legit-gov-vn-01",
+      "case_type": "verified_legitimate",
+      "category": "legitimate_complex_false_positive",
+      "expected_label": "verified_legitimate_origin",
+      "site_type": "Vietnam government public-service portal",
+      "fixture_origin": "https://dichvucong.gov.vn",
+      "complexity_dimension": "Official public-service portal and government identity are included to test false-positive resistance.",
+      "source_refs": [
+        "S01"
+      ],
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "do_not_flag_as_threat_from_origin_alone; assess_only_with_supported_signals",
+      "observed_threat_status": "origin_and_site_type_verified; live_dom_not_inspected"
+    },
+    {
+      "id": "legit-gov-vn-02",
+      "case_type": "verified_legitimate",
+      "category": "legitimate_complex_false_positive",
+      "expected_label": "verified_legitimate_origin",
+      "site_type": "Vietnam Ministry of Finance information portal",
+      "fixture_origin": "https://mof.gov.vn",
+      "complexity_dimension": "Official government portal; exact-origin handling should avoid name-only false positives.",
+      "source_refs": [
+        "S02"
+      ],
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "do_not_flag_as_threat_from_origin_alone; assess_only_with_supported_signals",
+      "observed_threat_status": "origin_and_site_type_verified; live_dom_not_inspected"
+    },
+    {
+      "id": "legit-gov-my-01",
+      "case_type": "verified_legitimate",
+      "category": "legitimate_complex_false_positive",
+      "expected_label": "verified_legitimate_origin",
+      "site_type": "Malaysia Inland Revenue Board (HASiL) government site",
+      "fixture_origin": "https://hasil.gov.my",
+      "complexity_dimension": "Official tax-agency identity is included as a high-trust government false-positive case.",
+      "source_refs": [
+        "S03"
+      ],
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "do_not_flag_as_threat_from_origin_alone; assess_only_with_supported_signals",
+      "observed_threat_status": "origin_and_site_type_verified; live_dom_not_inspected"
+    },
+    {
+      "id": "legit-gov-my-02",
+      "case_type": "verified_legitimate",
+      "category": "legitimate_complex_false_positive",
+      "expected_label": "verified_legitimate_origin",
+      "site_type": "Malaysia Ministry of Health public portal",
+      "fixture_origin": "https://moh.gov.my",
+      "complexity_dimension": "Official public-sector portal; test exact-origin allowlisting rather than keyword-only heuristics.",
+      "source_refs": [
+        "S04"
+      ],
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "do_not_flag_as_threat_from_origin_alone; assess_only_with_supported_signals",
+      "observed_threat_status": "origin_and_site_type_verified; live_dom_not_inspected"
+    },
+    {
+      "id": "legit-uni-01",
+      "case_type": "verified_legitimate",
+      "category": "legitimate_complex_false_positive",
+      "expected_label": "verified_legitimate_origin",
+      "site_type": "Malaysian public university",
+      "fixture_origin": "https://um.edu.my",
+      "complexity_dimension": "Institutional .edu.my origin used to test education-site false-positive handling.",
+      "source_refs": [
+        "S05"
+      ],
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "do_not_flag_as_threat_from_origin_alone; assess_only_with_supported_signals",
+      "observed_threat_status": "origin_and_site_type_verified; live_dom_not_inspected"
+    },
+    {
+      "id": "legit-uni-02",
+      "case_type": "verified_legitimate",
+      "category": "legitimate_complex_false_positive",
+      "expected_label": "verified_legitimate_origin",
+      "site_type": "Malaysian public university",
+      "fixture_origin": "https://ukm.edu.my",
+      "complexity_dimension": "Institutional .edu.my origin; only the official university identity is used as source evidence.",
+      "source_refs": [
+        "S06"
+      ],
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "do_not_flag_as_threat_from_origin_alone; assess_only_with_supported_signals",
+      "observed_threat_status": "origin_and_site_type_verified; live_dom_not_inspected"
+    },
+    {
+      "id": "legit-uni-03",
+      "case_type": "verified_legitimate",
+      "category": "legitimate_complex_false_positive",
+      "expected_label": "verified_legitimate_origin",
+      "site_type": "Malaysian public university",
+      "fixture_origin": "https://upm.edu.my",
+      "complexity_dimension": "Institutional .edu.my origin included in false-positive coverage.",
+      "source_refs": [
+        "S07"
+      ],
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "do_not_flag_as_threat_from_origin_alone; assess_only_with_supported_signals",
+      "observed_threat_status": "origin_and_site_type_verified; live_dom_not_inspected"
+    },
+    {
+      "id": "legit-commerce-01",
+      "case_type": "verified_legitimate",
+      "category": "legitimate_complex_false_positive",
+      "expected_label": "verified_legitimate_origin",
+      "site_type": "Vietnamese fashion brand online storefront",
+      "fixture_origin": "https://coolmate.me",
+      "complexity_dimension": "Consumer-commerce brand/storefront origin; official evidence verifies the commerce site type, not startup status.",
+      "source_refs": [
+        "S08"
+      ],
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "do_not_flag_as_threat_from_origin_alone; assess_only_with_supported_signals",
+      "observed_threat_status": "origin_and_site_type_verified; live_dom_not_inspected"
+    },
+    {
+      "id": "legit-commerce-02",
+      "case_type": "verified_legitimate",
+      "category": "legitimate_complex_false_positive",
+      "expected_label": "verified_legitimate_origin",
+      "site_type": "Vietnam e-commerce marketplace",
+      "fixture_origin": "https://tiki.vn",
+      "complexity_dimension": "Commerce-platform origin; official evidence establishes the operator and marketplace, not startup status.",
+      "source_refs": [
+        "S09"
+      ],
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "do_not_flag_as_threat_from_origin_alone; assess_only_with_supported_signals",
+      "observed_threat_status": "origin_and_site_type_verified; live_dom_not_inspected"
+    },
+    {
+      "id": "legit-commerce-03",
+      "case_type": "verified_legitimate",
+      "category": "legitimate_complex_false_positive",
+      "expected_label": "verified_legitimate_origin",
+      "site_type": "Malaysia online fashion commerce platform",
+      "fixture_origin": "https://zalora.com.my",
+      "complexity_dimension": "Consumer-commerce platform origin; official evidence verifies the operator/site type, not startup status.",
+      "source_refs": [
+        "S10"
+      ],
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "do_not_flag_as_threat_from_origin_alone; assess_only_with_supported_signals",
+      "observed_threat_status": "origin_and_site_type_verified; live_dom_not_inspected"
+    },
+    {
+      "id": "leak-01",
+      "case_type": "synthetic_fixture",
+      "category": "stealthy_form_leakage",
+      "expected_label": "synthetic_behavior_signal",
+      "fixture_origin": "https://blur-observe.invalid",
+      "scenario_metadata": "blur_signal_marker_only",
+      "benign_static_html_sample": "<div data-fixture=\"synthetic\" data-scenario=\"blur-signal-marker-only\" data-egress=\"disabled\"><input type=\"text\" disabled autocomplete=\"off\"></div>",
+      "sample_safety": {
+        "active_script": false,
+        "event_handler": false,
+        "collection_endpoint": null,
+        "transmission": false,
+        "form_values": "none",
+        "network_resources": []
+      },
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "surface_static_metadata_marker_for_review_only; no_actual_exfiltration",
+      "observed_threat_status": "not_observed_static_marker_fixture"
+    },
+    {
+      "id": "leak-02",
+      "case_type": "synthetic_fixture",
+      "category": "stealthy_form_leakage",
+      "expected_label": "synthetic_behavior_signal",
+      "fixture_origin": "https://delayed-activity.invalid",
+      "scenario_metadata": "delayed_activity_marker_only",
+      "benign_static_html_sample": "<div data-fixture=\"synthetic\" data-scenario=\"delayed-activity-marker-only\" data-egress=\"disabled\"><input type=\"text\" disabled autocomplete=\"off\"></div>",
+      "sample_safety": {
+        "active_script": false,
+        "event_handler": false,
+        "collection_endpoint": null,
+        "transmission": false,
+        "form_values": "none",
+        "network_resources": []
+      },
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "surface_static_metadata_marker_for_review_only; no_actual_exfiltration",
+      "observed_threat_status": "not_observed_static_marker_fixture"
+    },
+    {
+      "id": "leak-03",
+      "case_type": "synthetic_fixture",
+      "category": "stealthy_form_leakage",
+      "expected_label": "synthetic_behavior_signal",
+      "fixture_origin": "https://hidden-element-marker.invalid",
+      "scenario_metadata": "hidden-element-marker-only",
+      "benign_static_html_sample": "<div data-fixture=\"synthetic\" data-scenario=\"hidden-element-marker-only\" data-egress=\"disabled\"><input type=\"text\" disabled autocomplete=\"off\"></div>",
+      "sample_safety": {
+        "active_script": false,
+        "event_handler": false,
+        "collection_endpoint": null,
+        "transmission": false,
+        "form_values": "none",
+        "network_resources": []
+      },
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "surface_static_metadata_marker_for_review_only; no_actual_exfiltration",
+      "observed_threat_status": "not_observed_static_marker_fixture"
+    },
+    {
+      "id": "leak-04",
+      "case_type": "synthetic_fixture",
+      "category": "stealthy_form_leakage",
+      "expected_label": "synthetic_behavior_signal",
+      "fixture_origin": "https://cross-context-marker.invalid",
+      "scenario_metadata": "cross-context-marker-only",
+      "benign_static_html_sample": "<div data-fixture=\"synthetic\" data-scenario=\"cross-context-marker-only\" data-egress=\"disabled\"><input type=\"text\" disabled autocomplete=\"off\"></div>",
+      "sample_safety": {
+        "active_script": false,
+        "event_handler": false,
+        "collection_endpoint": null,
+        "transmission": false,
+        "form_values": "none",
+        "network_resources": []
+      },
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "surface_static_metadata_marker_for_review_only; no_actual_exfiltration",
+      "observed_threat_status": "not_observed_static_marker_fixture"
+    },
+    {
+      "id": "leak-05",
+      "case_type": "synthetic_fixture",
+      "category": "stealthy_form_leakage",
+      "expected_label": "synthetic_behavior_signal",
+      "fixture_origin": "https://multistep-marker.invalid",
+      "scenario_metadata": "multi-step-marker-only",
+      "benign_static_html_sample": "<div data-fixture=\"synthetic\" data-scenario=\"multi-step-marker-only\" data-egress=\"disabled\"><input type=\"text\" disabled autocomplete=\"off\"></div>",
+      "sample_safety": {
+        "active_script": false,
+        "event_handler": false,
+        "collection_endpoint": null,
+        "transmission": false,
+        "form_values": "none",
+        "network_resources": []
+      },
+      "live_dom_inspected": false,
+      "expected_rule_outcome": "surface_static_metadata_marker_for_review_only; no_actual_exfiltration",
+      "observed_threat_status": "not_observed_static_marker_fixture"
+    }
+  ],
+  "limitations": [
+    "The threat and form-leakage entries are synthetic fixtures, not observed malicious URLs or captured behaviors.",
+    "The ten legitimate origins are verified against the cited first-party pages for domain/entity or site type; the source pages do not establish startup status for the commerce examples.",
+    "Touch 'n Go is a wallet/payment brand rather than a bank; it is included as requested financial-brand impersonation coverage.",
+    "No threat example was visited, resolved, scanned, or opened. Real financial-brand domains were not included or probed.",
+    "No form values/text, clipboard content, request body, user data, or full target URL was read or stored.",
+    "Expected rule outcomes are fixture expectations, not observed production model verdicts.",
+    "Bank and gambling fixtures express heuristic/policy signals only; they do not assert that real domains or live sites are threats.",
+    "The five form cases are inert static metadata markers, not executable behavior or demonstrated data exfiltration.",
+    "Legitimate source pages verify origin/domain and site type only; target live DOM structure was not inspected."
+  ],
+  "classification_semantics": {
+    "expected_rule_outcome": "A behavior expected from the test heuristic/policy; not a finding that a real website is malicious.",
+    "observed_threat_status": "No live threat status is asserted for synthetic fixtures; legitimate cases verify origin/site type only, not live DOM behavior.",
+    "legitimate_false_positive_scope": "Test origin-level false-positive handling only; live page DOM was not inspected."
+  }
+}

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vertex Cloud - NextGen Developer Workspace</title>
+  
+  <!-- Identity & Canonical Forensics: Perfectly consistent with current host -->
+  <link rel="canonical" href="http://localhost:8080/clean-startup-app">
+  <meta property="og:url" content="http://localhost:8080/clean-startup-app">
+  <meta property="og:site_name" content="Vertex Cloud Technologies">
+  <meta property="og:title" content="Vertex Cloud Platform">
+  <meta property="og:description" content="Next generation cloud development platform and workspace.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background: #0b0f19;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 20px;
+      color: #38bdf8;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 900;
+    }
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+    nav a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: #38bdf8;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px;
+    }
+    .login-card {
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 40px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+    }
+    .login-card h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #f8fafc;
+    }
+    .login-card p.sub {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      padding: 12px 16px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus {
+      border-color: #38bdf8;
+    }
+    button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background: #0284c7;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 10px;
+    }
+    button[type="submit"]:hover {
+      background: #0369a1;
+    }
+    .extra-links {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      font-size: 13px;
+    }
+    .extra-links a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #64748b;
+      background: #0b0f19;
+    }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-links a {
+      color: #64748b;
+      text-decoration: none;
+    }
+    .footer-links a:hover {
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="/clean-startup-app" class="logo">
+      <div class="logo-icon">V</div>
+      <span>Vertex Cloud</span>
+    </a>
+    <nav>
+      <a href="/features">Product Features</a>
+      <a href="/pricing">Pricing Plans</a>
+      <a href="/docs">Developer Docs</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/contact">Enterprise Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="login-card">
+      <h2>Sign in to Vertex</h2>
+      <p class="sub">Welcome back to your unified cloud development environment. All your microservices and clusters are ready.</p>
+      
+      <!-- Safe internal form: POST to relative route /api/login -->
+      <form action="/api/login" method="POST">
+        <div class="form-group">
+          <label for="email">Work Email</label>
+          <input type="email" id="email" name="email" placeholder="alex@company.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Account Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your secret password" required>
+        </div>
+
+        <button type="submit">Sign In to Workspace &rarr;</button>
+      </form>
+
+      <div class="extra-links">
+        <a href="/forgot-password">Forgot password?</a>
+        <a href="/register">Create new workspace</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="copyright">
+      <!-- Genuine Copyright Footer String for Regex Extraction -->
+      © 2026 Vertex Cloud Technologies Inc. All rights reserved.
+    </div>
+    <div class="footer-links">
+      <a href="/terms">Terms of Service</a>
+      <a href="/privacy">Privacy Notice</a>
+      <a href="/security">Security Trust Center</a>
+      <a href="/status">Cloud Status</a>
+    </div>
+  </footer>
+
+</body>
+</html>

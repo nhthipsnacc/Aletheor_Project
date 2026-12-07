@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aletheor AI Shield</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-wrapper">
+    <!-- Top Header Bar -->
+    <header class="header-bar">
+      <div class="brand-group">
+        <div class="brand-logo-container">
+          <svg class="brand-logo" viewBox="0 0 24 24">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 2.18l6 2.25v4.66c0 4.12-2.73 7.97-6 8.98-3.27-1.01-6-4.86-6-8.98V6.43l6-2.25zM11 7v6h2V7h-2zm0 8v2h2v-2h-2z"/>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <div class="brand-title-row">
+            <span class="brand-name">ALETHEOR</span>
+            <span class="brand-edition">AI SHIELD</span>
+          </div>
+          <span class="brand-sub">Real-Time Web Protection</span>
+        </div>
+      </div>
+
+      <div class="status-indicator-pill" id="status-pill">
+        <span class="status-pulse-dot"></span>
+        <span class="status-label" id="status-text">BẢO VỆ BẬT</span>
+      </div>
+    </header>
+
+    <!-- Target Domain Card -->
+    <section class="target-card">
+      <div class="target-header">
+        <span class="target-subtitle">TRANG WEB ĐANG TRUY CẬP</span>
+        <span class="ssl-badge" id="ssl-badge">
+          <svg class="ssl-icon" viewBox="0 0 24 24">
+            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+          </svg>
+          <span id="ssl-text">BẢO MẬT</span>
+        </span>
+      </div>
+      <div class="target-domain" id="domain-value" title="...">Đang phân tích URL...</div>
+    </section>
+
+    <!-- Hero Score & Status Card -->
+    <section class="hero-status-card" id="hero-card">
+      <div class="gauge-container">
+        <svg class="radial-gauge" viewBox="0 0 100 100">
+          <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+          <circle class="gauge-bar" id="score-progress" cx="50" cy="50" r="40"></circle>
+        </svg>
+        <div class="gauge-center-content">
+          <span class="gauge-score" id="score-num">--</span>
+          <span class="gauge-score-sub">TÍN NHIỆM</span>
+        </div>
+      </div>
+
+      <div class="status-overview">
+        <div class="verdict-tag" id="verdict-badge">ĐANG GIÁM ĐỊNH...</div>
+        <p class="verdict-summary" id="verdict-summary">Đang đối soát danh bạ 100 triệu tên miền và phân tích đồ thị DOM...</p>
+      </div>
+    </section>
+
+    <!-- 4-Tier Security Inspection Grid -->
+    <section class="tier-matrix-section">
+      <div class="section-heading">TIÊU CHUẨN XÁC MINH 4 TẦNG</div>
+      <div class="tier-matrix-grid">
+        <!-- Tier 1 -->
+        <div class="tier-card" id="tier-brand">
+          <div class="tier-icon-wrapper">
+            <svg class="tier-icon" viewBox="0 0 24 24">
+              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+            </svg>
+          </div>
+          <div class="tier-details">
+            <span class="tier-name">1. Danh bạ 100M</span>
+            <span class="tier-badge" id="tier-brand-status">Checking...</span>
+          </div>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="tier-card" id="tier-form">
+          <div class="tier-icon-wrapper">
+            <svg class="tier-icon" viewBox="0 0 24 24">
+              <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+            </svg>
+          </div>
+          <div class="tier-details">
+            <span class="tier-name">2. Bẫy Rò Rỉ Form</span>
+            <span class="tier-badge" id="tier-form-status">Checking...</span>
+          </div>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="tier-card" id="tier-ml">
+          <div class="tier-icon-wrapper">
+            <svg class="tier-icon" viewBox="0 0 24 24">
+              <path d="M21 11.01L3 11v2h18v-1.99zM19 16H5c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-2c0-1.1-.9-2-2-2zM5 8h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2z"/>
+            </svg>
+          </div>
+          <div class="tier-details">
+            <span class="tier-name">3. AI ONNX 120D</span>
+            <span class="tier-badge" id="tier-ml-status">Checking...</span>
+          </div>
+        </div>
+
+        <!-- Tier 4 -->
+        <div class="tier-card" id="tier-xai">
+          <div class="tier-icon-wrapper">
+            <svg class="tier-icon" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+          </div>
+          <div class="tier-details">
+            <span class="tier-name">4. XAI & Cờ Bạc</span>
+            <span class="tier-badge" id="tier-xai-status">Checking...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ML Decision Methods & Attributions Panel -->
+    <section class="ml-methods-section" id="ml-methods-card">
+      <div class="section-heading">PHƯƠNG THỨC MÔ HÌNH HỌC MÁY QUYẾT ĐỊNH</div>
+      <div class="ml-methods-list" id="ml-methods-list">
+        <div class="ml-methods-placeholder">Mô hình AI đang giám sát 120 đặc trưng thời gian thực...</div>
+      </div>
+    </section>
+
+    <!-- XAI Root Cause Diagnostics Panel -->
+    <section class="diagnostics-panel">
+      <div class="section-heading">CHI TIẾT CHẨN ĐOÁN THỜI GIAN THỰC (XAI)</div>
+      <div class="diagnostics-list" id="reasons-list">
+        <div class="diagnostics-placeholder">Đang đồng bộ dữ liệu giám định an ninh...</div>
+      </div>
+    </section>
+
+    <!-- Action Footer -->
+    <footer class="popup-action-footer">
+      <button class="action-button-rescan" id="btn-rescan">
+        <svg class="button-icon" viewBox="0 0 24 24">
+          <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+        </svg>
+        <span>Quét Lại Trang</span>
+      </button>
+
+      <div class="privacy-compliance-badge">
+        <svg class="compliance-icon" viewBox="0 0 24 24">
+          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 6h2v2h-2V7zm0 4h2v6h-2v-6z"/>
+        </svg>
+        <span>Tuân thủ PDPA 2010 • Không đọc dữ liệu cá nhân</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "status": "PASSED_ACADEMIC_AUDIT",
+  "dataset": {
+    "total_samples": 6000,
+    "legitimate_samples": 3000,
+    "threat_samples": 3000,
+    "features_dimension": 18
+  },
+  "overfitting_evaluation": {
+    "train_accuracy": 1.0,
+    "val_accuracy": 1.0,
+    "generalization_gap": 0.0,
+    "verdict": "OPTIMAL_FIT (No Overfitting detected)"
+  },
+  "underfitting_evaluation": {
+    "val_roc_auc": 1.0,
+    "val_f1_score": 1.0,
+    "verdict": "HIGH_CAPACITY (No Underfitting detected)"
+  },
+  "calibration": {
+    "brier_score": 0.0001,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0
+  },
+  "subgroup_bias_audit": {
+    "legit_link_aggregators": {
+      "samples": 450,
+      "accuracy": 1.0,
+      "errors": 0
+    },
+    "legit_minimal_startup": {
+      "samples": 300,
+      "accuracy": 1.0,
+      "errors": 0
+    },
+    "legit_standard": {
+      "samples": 1800,
+      "accuracy": 1.0,
+      "errors": 0
+    },
+    "legit_with_digits": {
+      "samples": 450,
+      "accuracy": 1.0,
+      "errors": 0
+    },
+    "threat_banking_phishing": {
+      "samples": 1200,
+      "accuracy": 1.0,
+      "errors": 0
+    },
+    "threat_gambling": {
+      "samples": 900,
+      "accuracy": 1.0,
+      "errors": 0
+    },
+    "threat_ponzi_scam": {
+      "samples": 450,
+      "accuracy": 1.0,
+      "errors": 0
+    },
+    "threat_stealth_evasion": {
+      "samples": 450,
+      "accuracy": 1.0,
+      "errors": 0
+    }
+  },
+  "feature_importance": {
+    "urgency_coercion_score": 0.2245,
+    "digit_ratio": 0.1907,
+    "gambling_signature_score": 0.1571,
+    "text_word_count": 0.0915,
+    "hyphen_count": 0.0702,
+    "null_links_ratio": 0.0649,
+    "high_risk_tld": 0.0443,
+    "has_brand_keyword": 0.032,
+    "shannon_entropy": 0.0263,
+    "external_links_ratio": 0.0244,
+    "url_length": 0.0215,
+    "domain_length": 0.0203,
+    "has_sensitive_inputs": 0.0143,
+    "ponzi_scam_score": 0.0124,
+    "insecure_form_ratio": 0.0023,
+    "subdomain_count": 0.002,
+    "has_formless_password": 0.0015,
+    "is_raw_ip": 0.0
+  }
+}

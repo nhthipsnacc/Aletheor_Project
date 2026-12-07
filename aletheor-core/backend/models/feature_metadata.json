@@ -1,0 +1,48 @@
+{
+  "features": [
+    "url_length",
+    "domain_length",
+    "subdomain_count",
+    "is_raw_ip",
+    "shannon_entropy",
+    "high_risk_tld",
+    "digit_ratio",
+    "hyphen_count",
+    "has_brand_keyword",
+    "external_links_ratio",
+    "null_links_ratio",
+    "has_sensitive_inputs",
+    "insecure_form_ratio",
+    "has_formless_password",
+    "text_word_count",
+    "urgency_coercion_score",
+    "gambling_signature_score",
+    "ponzi_scam_score"
+  ],
+  "feature_importance": {
+    "urgency_coercion_score": 0.2245,
+    "digit_ratio": 0.1907,
+    "gambling_signature_score": 0.1571,
+    "text_word_count": 0.0915,
+    "hyphen_count": 0.0702,
+    "null_links_ratio": 0.0649,
+    "high_risk_tld": 0.0443,
+    "has_brand_keyword": 0.032,
+    "shannon_entropy": 0.0263,
+    "external_links_ratio": 0.0244,
+    "url_length": 0.0215,
+    "domain_length": 0.0203,
+    "has_sensitive_inputs": 0.0143,
+    "ponzi_scam_score": 0.0124,
+    "insecure_form_ratio": 0.0023,
+    "subdomain_count": 0.002,
+    "has_formless_password": 0.0015,
+    "is_raw_ip": 0.0
+  },
+  "metrics": {
+    "train_accuracy": 1.0,
+    "val_accuracy": 1.0,
+    "generalization_gap": 0.0,
+    "verdict": "OPTIMAL_FIT (No Overfitting detected)"
+  }
+}

@@ -1,0 +1,1119 @@
+{
+  "schema_version": "1.0",
+  "artifact_status": "complete_with_documented_caveats",
+  "generated_at": "2026-10-14T07:08:00-07:00",
+  "target_brand_count": 25,
+  "verified_brand_count": 24,
+  "coverage_percent": 96,
+  "verification_method": "Đối chiếu liên kết thương hiệu-domain bằng trang first-party đã mở/fetch; root domain được chuẩn hóa bỏ scheme, www, path và subdomain.",
+  "scope_limitations": [
+    "Đây là danh sách domain chính thức đã xác minh bằng nguồn first-party trong phạm vi các thị trường/trang đã kiểm tra, không khẳng định bao quát mọi domain của từng tập đoàn.",
+    "Whitelist chỉ là dữ liệu tham chiếu; không chứng minh một phiên truy cập hay URL con là an toàn, và không đảm bảo domain chưa bị chiếm quyền.",
+    "Không mở/quét threat URL, không chạy active/phishing checks, không thực hiện kiểm tra DNS/TLS/chứng thư hay thử đăng nhập."
+  ],
+  "brands": [
+    {
+      "id": "vietcombank",
+      "brand": "Vietcombank",
+      "market": "Việt Nam",
+      "title_dom_keywords": [
+        "Vietcombank",
+        "VCB",
+        "VCB Digibank",
+        "Ngân hàng TMCP Ngoại thương Việt Nam",
+        "Ngân hàng Ngoại thương Việt Nam"
+      ],
+      "official_root_domains": [
+        "vietcombank.com.vn"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://www.vietcombank.com.vn/",
+          "supports": "Trang chủ chính thức nhận diện dịch vụ Vietcombank và liên kết tới các dịch vụ trên subdomain thuộc vietcombank.com.vn."
+        },
+        {
+          "url": "https://www.vietcombank.com.vn/vi-VN/KHCN/Lien-he-va-Ho-tro/Lien-he-Cham-soc-khach-hang",
+          "supports": "Trang hỗ trợ chính thức công bố email @vietcombank.com.vn và xác nhận kênh hỗ trợ của Vietcombank."
+        },
+        {
+          "url": "https://www.vietcombank.com.vn/vi-VN/Ve-Vietcombank",
+          "supports": "Trang giới thiệu first-party xác nhận tên pháp lý Ngân hàng TMCP Ngoại thương Việt Nam (Vietcombank)."
+        },
+        {
+          "url": "https://digibankm5.vietcombank.com.vn/get_file/ibomni/html/dieu-khoan-dk-kh-ca-nhan-en.html",
+          "supports": "Điều khoản dịch vụ e-banking xác định VCB Digibank là dịch vụ của Vietcombank và nêu website chính thức www.vietcombank.com.vn."
+        }
+      ],
+      "brand_aliases": [
+        "VCB",
+        "VCB Digibank"
+      ]
+    },
+    {
+      "id": "vietinbank",
+      "brand": "VietinBank",
+      "market": "Việt Nam",
+      "title_dom_keywords": [
+        "VietinBank",
+        "VIETNAM JOINT STOCK COMMERCIAL BANK FOR INDUSTRY AND TRADE",
+        "Ngân hàng Thương mại Cổ phần Công Thương Việt Nam",
+        "VietinBank iPay",
+        "VietinBank eFAST"
+      ],
+      "official_root_domains": [
+        "vietinbank.vn"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://www.vietinbank.vn/vi/ve-chung-toi/thong-tin-chung",
+          "supports": "Trang giới thiệu first-party xác nhận tên VietinBank, tên pháp lý Việt/Anh và Website www.vietinbank.vn."
+        },
+        {
+          "url": "https://www.vietinbank.vn",
+          "supports": "Trang chủ chính thức tự nhận diện VietinBank, giới thiệu iPay/eFAST và liên kết dịch vụ trên subdomain của vietinbank.vn."
+        },
+        {
+          "url": "https://www.vietinbank.vn/vi/vietinbank-trien-khai-hotline-du-phong-cho-tong-dai-cham-soc-khach-hang-20250702011922-00-html",
+          "supports": "Thông báo first-party xác nhận vietinbank.vn và contact.vietinbank.vn là các kênh dịch vụ khách hàng của VietinBank; contact là subdomain cùng root."
+        },
+        {
+          "url": "https://investor.vietinbank.vn/",
+          "supports": "Chuyên trang quan hệ nhà đầu tư tự nhận diện VietinBank trên subdomain của root vietinbank.vn."
+        },
+        {
+          "url": "https://tuyendung.vietinbank.vn/tuyendung/vi/",
+          "supports": "Cổng tuyển dụng tự nhận diện VietinBank và nêu pháp nhân ngân hàng; hostname là subdomain thuộc vietinbank.vn."
+        }
+      ]
+    },
+    {
+      "id": "bidv",
+      "brand": "BIDV",
+      "market": "Việt Nam",
+      "title_dom_keywords": [
+        "BIDV",
+        "Ngân hàng TMCP Đầu tư và Phát triển Việt Nam",
+        "Joint Stock Commercial Bank for Investment and Development of Vietnam",
+        "Bank for Investment and Development of Vietnam",
+        "BIDV SmartBanking",
+        "BIDV E-pay"
+      ],
+      "official_root_domains": [
+        "bidv.com.vn",
+        "bidvinfo.com.vn"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://bidv.com.vn/en/ve-bidv",
+          "supports": "Trang giới thiệu chính thức xác nhận tên pháp lý BIDV và thông tin liên hệ trên bidv.com.vn."
+        },
+        {
+          "url": "https://bidv.com.vn/vn/ca-nhan/lien-he",
+          "supports": "Trang liên hệ xác nhận BIDV, bản quyền của ngân hàng và email @bidv.com.vn."
+        },
+        {
+          "url": "https://bidv.com.vn/en/trang-chu",
+          "supports": "Trang chủ chính thức giới thiệu dịch vụ BIDV và liên kết trực tiếp BIDV News trên bidvinfo.com.vn."
+        },
+        {
+          "url": "https://bidvinfo.com.vn/",
+          "supports": "Cổng BIDV News mang nội dung BIDV và hiển thị các kênh xã hội chính thức của BIDV."
+        }
+      ]
+    },
+    {
+      "id": "momo",
+      "brand": "MoMo",
+      "market": "Việt Nam",
+      "title_dom_keywords": [
+        "MoMo",
+        "Ví MoMo",
+        "M_Service",
+        "MoMo Doanh nghiệp",
+        "Trợ thủ Tài chính với AI"
+      ],
+      "official_root_domains": [
+        "momo.vn",
+        "momo.careers"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://www.momo.vn/",
+          "supports": "Trang chủ nêu thương hiệu MoMo, pháp nhân M_Service và liên kết business.momo.vn thuộc root momo.vn."
+        },
+        {
+          "url": "https://www.momo.vn/lienhe",
+          "supports": "Trang liên hệ first-party cung cấp hotline/email MoMo và xác nhận M_Service cùng thương hiệu MoMo."
+        },
+        {
+          "url": "https://business.momo.vn/portal",
+          "supports": "Cổng doanh nghiệp nhận diện MoMo Doanh nghiệp, M_Service và liên kết về momo.vn; hostname là subdomain thuộc momo.vn."
+        },
+        {
+          "url": "https://momo.careers/",
+          "supports": "Trang tuyển dụng tự nhận diện việc làm tại MoMo, nêu cùng thông tin văn phòng/hotline và bản quyền M_Service, xác nhận root momo.careers."
+        }
+      ]
+    },
+    {
+      "id": "zalopay",
+      "brand": "ZaloPay",
+      "market": "Việt Nam",
+      "title_dom_keywords": [
+        "ZaloPay",
+        "Zalopay",
+        "ZALOPAY",
+        "Ví điện tử Zalopay",
+        "Ứng dụng thanh toán Zalopay",
+        "Thanh toán ZaloPay"
+      ],
+      "official_root_domains": [
+        "zalopay.vn",
+        "zalopay.com.vn"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://zalopay.vn/",
+          "supports": "Trang chủ nhận diện ứng dụng thanh toán ZaloPay, Công ty Cổ phần ZION và email @zalopay.vn."
+        },
+        {
+          "url": "https://zalopay.vn/dich-vu/dieu-khoan-su-dung",
+          "supports": "Điều khoản first-party nêu zalopay.vn là Website Zalopay và ZION cung ứng dịch vụ."
+        },
+        {
+          "url": "https://developers.zalopay.vn/general/overview.html",
+          "supports": "Tài liệu developer chính thức liệt kê zalopay.com.vn là endpoint môi trường Real và mang bản quyền ZaloPay."
+        },
+        {
+          "url": "https://zalopay.com.vn/",
+          "supports": "Trang trên root zalopay.com.vn hiển thị thương hiệu/dịch vụ ZaloPay, thông tin ZION và liên hệ @zalopay.vn."
+        },
+        {
+          "url": "https://static.zalopay.com.vn/stc/quydinh/ver200723/download/ZaloPay_QuyenRiengTu.pdf",
+          "supports": "Chính sách quyền riêng tư first-party được phục vụ từ zalopay.com.vn và xác nhận ZION/ZaloPay."
+        }
+      ]
+    },
+    {
+      "id": "maybank",
+      "brand": "Maybank",
+      "market": "Malaysia / ASEAN",
+      "title_dom_keywords": [
+        "Maybank",
+        "Maybank2u",
+        "Malayan Banking Berhad",
+        "Maybank Islamic"
+      ],
+      "official_root_domains": [
+        "maybank.com",
+        "maybank2u.com.my"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://www.maybank.com/",
+          "supports": "Trang chủ first-party nhận diện Maybank và pháp nhân Malayan Banking Berhad."
+        },
+        {
+          "url": "https://www.maybank.com/en/contact-us.page",
+          "supports": "Trang liên hệ chính thức của Maybank liên kết trực tiếp đến maybank2u.com.my cho dịch vụ ngân hàng, xác nhận quan hệ first-party."
+        },
+        {
+          "url": "https://www.maybank2u.com.my/maybank2u/malaysia/en/personal/about_us/contact-us.page",
+          "supports": "Trang liên hệ trên maybank2u.com.my xác nhận các kênh Maybank2u, Maybank và pháp nhân Malayan Banking Berhad."
+        }
+      ],
+      "brand_aliases": [
+        "Maybank2u"
+      ]
+    },
+    {
+      "id": "cimb",
+      "brand": "CIMB",
+      "market": "Malaysia / ASEAN",
+      "title_dom_keywords": [
+        "CIMB",
+        "CIMB Group",
+        "CIMB Bank",
+        "CIMB Niaga",
+        "CIMB THAI",
+        "CIMB Bank PH",
+        "OCTO",
+        "CIMB Clicks"
+      ],
+      "official_root_domains": [
+        "cimb.com",
+        "cimb.com.my",
+        "cimbniaga.co.id",
+        "cimb.com.sg",
+        "cimbthai.com",
+        "cimbbank.com.kh",
+        "cimbbank.com.vn",
+        "cimbbank.com.ph",
+        "cimbclicks.com.my"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://www.cimb.com/",
+          "supports": "Trang tập đoàn first-party nhận diện CIMB Group, liệt kê hiện diện các nước ASEAN và bản quyền CIMB Group Holdings Berhad; xác nhận cimb.com."
+        },
+        {
+          "url": "https://www.cimb.com/en/who-we-are/about-us.html",
+          "supports": "Trang giới thiệu chính thức mô tả CIMB là ngân hàng ASEAN và nhận diện CIMB Group Holdings Berhad."
+        },
+        {
+          "url": "https://www.cimb.com.my/",
+          "supports": "Trang ngân hàng tiêu dùng Malaysia chính thức giới thiệu sản phẩm CIMB và pháp nhân CIMB Bank Berhad; xác nhận cimb.com.my."
+        },
+        {
+          "url": "https://www.cimbniaga.co.id/id/home/welcome",
+          "supports": "Trang ngân hàng Indonesia chính thức nhận diện CIMB Niaga và pháp nhân PT Bank CIMB Niaga Tbk; xác nhận cimbniaga.co.id."
+        },
+        {
+          "url": "https://www.cimb.com.sg/en/personal/home.html",
+          "supports": "Trang ngân hàng cá nhân Singapore nhận diện CIMB Singapore và bản quyền CIMB Bank Berhad; xác nhận cimb.com.sg."
+        },
+        {
+          "url": "https://www.cimbthai.com/en/personal/home.html",
+          "supports": "Trang ngân hàng cá nhân Thái Lan nhận diện CIMB THAI, dịch vụ app và ngân hàng CIMB THAI; xác nhận cimbthai.com."
+        },
+        {
+          "url": "https://www.cimbbank.com.kh/en/personal/home.html",
+          "supports": "Trang ngân hàng cá nhân Campuchia chính thức giới thiệu sản phẩm CIMB và pháp nhân CIMB Bank PLC; xác nhận cimbbank.com.kh."
+        },
+        {
+          "url": "https://www.cimbbank.com.vn/vi/personal/home.html",
+          "supports": "Official CIMB Vietnam personal-banking page identifies CIMB services and is linked from the CIMB Group regional country directory."
+        },
+        {
+          "url": "https://www.cimbbank.com.ph/en/home.html",
+          "supports": "Official Philippines homepage identifies CIMB Bank PH App, products, support and the CIMB Bank Philippines legal entity."
+        },
+        {
+          "url": "https://www.cimb.com.my/en/personal/digital-services/cimb-clicks.html",
+          "supports": "Official CIMB Malaysia Digital Services page labels CIMB Clicks as internet banking and links registration/login to www.cimbclicks.com.my; the page also shows a third-party/non-endorsement notice, so this confirms designated service use, not ownership."
+        },
+        {
+          "url": "https://www.cimb.com.my/en/personal/help-support/faq/cimb-clicks-online-banking/online-registration.html",
+          "supports": "Official CIMB FAQ links the CIMB Clicks login and describes official CIMB Clicks registration."
+        },
+        {
+          "url": "https://www.cimb.com.my/en/personal/important-notices/2025/notice-of-amendments-to-the-cimb-online-banking-agreement-clkreg-idtypenum.html",
+          "supports": "Official CIMB Online Banking Agreement directs customers to register at www.cimbclicks.com.my; it is first-party evidence for the designated registration endpoint."
+        }
+      ],
+      "pending_checks": [],
+      "brand_aliases": [
+        "CIMB Clicks"
+      ],
+      "domain_annotations": [
+        {
+          "domain": "cimbclicks.com.my",
+          "relationship": "CIMB-designated online-banking registration/login endpoint, named and linked by official CIMB pages/agreement.",
+          "ownership_status": "Not independently established. The CIMB Digital Services page includes a third-party/non-endorsement notice; do not interpret this entry as a claim that CIMB owns or operates the root domain."
+        }
+      ],
+      "notes": "Regional CIMB roots are first-party country sites. CIMB Clicks is listed as a bank-designated service access root based on official CIMB pages and agreement; ownership/control is not independently confirmed because the service page carries a third-party/non-endorsement notice."
+    },
+    {
+      "id": "touchngo",
+      "brand": "Touch 'n Go eWallet",
+      "market": "Malaysia",
+      "title_dom_keywords": [
+        "Touch 'n Go eWallet",
+        "TNG eWallet",
+        "Touch 'n Go",
+        "TNG Digital"
+      ],
+      "official_root_domains": [
+        "touchngo.com.my",
+        "tngdigital.com.my"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://www.touchngo.com.my/ewallet",
+          "supports": "Trang Touch 'n Go chính thức giới thiệu TNG eWallet và liên kết chức năng ví tới tngdigital.com.my."
+        },
+        {
+          "url": "https://www.tngdigital.com.my/about-us/",
+          "supports": "Trang About Us first-party nêu TNG Digital là đơn vị vận hành TNG eWallet."
+        },
+        {
+          "url": "https://www.tngdigital.com.my/about-us/contact-us/",
+          "supports": "Trang liên hệ chính thức xác nhận hỗ trợ TNG eWallet thuộc TNG Digital Sdn Bhd và phân biệt các yêu cầu Touch 'n Go Card/RFID."
+        }
+      ],
+      "brand_aliases": [
+        "Touch 'n Go",
+        "TNG eWallet"
+      ]
+    },
+    {
+      "id": "publicbank",
+      "brand": "Public Bank",
+      "market": "Malaysia",
+      "title_dom_keywords": [
+        "Public Bank",
+        "Public Bank Berhad",
+        "Public Bank Group",
+        "PBe",
+        "PBeBank",
+        "MyPB",
+        "Bank For The People"
+      ],
+      "official_root_domains": [
+        "publicbank.com.my",
+        "pbebank.com",
+        "publicbankgroup.com",
+        "pbenterprise.com"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://www.publicbank.com.my/",
+          "supports": "Trang chủ Public Bank giới thiệu dịch vụ ngân hàng, MyPB và liên kết chính thức tới pbebank.com."
+        },
+        {
+          "url": "https://www.pbebank.com/",
+          "supports": "Trang PBe first-party nhận diện Public Bank, các dịch vụ PBe/MyPB và cảnh báo bảo mật."
+        },
+        {
+          "url": "https://www.pbebank.com/en/digital-banking/pbe-online-banking/",
+          "supports": "Trang chính thức nói PBe là website ngân hàng trực tuyến của Public Bank."
+        },
+        {
+          "url": "https://www.pbebank.com/en/contact-us/",
+          "supports": "Trang liên hệ chính thức dùng email @publicbank.com.my, hỗ trợ PBe và xác nhận các dịch vụ Public Bank."
+        },
+        {
+          "url": "https://www.publicbankgroup.com/",
+          "supports": "Trang Public Bank Group liên kết đến pbebank.com, MyPB/PBe và dịch vụ Public Bank, xác nhận quan hệ first-party."
+        }
+      ]
+    },
+    {
+      "id": "rhb",
+      "brand": "RHB Bank",
+      "market": "Malaysia",
+      "title_dom_keywords": [
+        "RHB",
+        "RHB Bank",
+        "RHB Banking Group",
+        "RHB Malaysia",
+        "RHB Online Banking",
+        "RHB Mobile Banking"
+      ],
+      "official_root_domains": [
+        "rhbgroup.com"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://www.rhbgroup.com/others/disclaimers/index.html",
+          "supports": "Disclaimer chính thức gọi www.rhbgroup.com là RHB Website và xác nhận nội dung thuộc/được kiểm soát hoặc cấp phép cho RHB Banking Group."
+        },
+        {
+          "url": "https://www.rhbgroup.com/others/contact-us/index.html",
+          "supports": "Trang liên hệ RHB hỗ trợ tài khoản RHB Bank, dùng email @rhbgroup.com và liên kết ngân hàng trực tuyến trên cùng root."
+        },
+        {
+          "url": "https://www.rhbgroup.com/index.html",
+          "supports": "Trang chủ mô tả RHB Banking Group tại Malaysia và liên kết trực tiếp đến ngân hàng trực tuyến/dịch vụ số."
+        },
+        {
+          "url": "https://www.rhbgroup.com/digital-services/index.html",
+          "supports": "Trang dịch vụ số giới thiệu RHB Online Banking và RHB Mobile Banking."
+        },
+        {
+          "url": "https://www.rhbgroup.com/others/about-us/who-we-are/index.html",
+          "supports": "Trang giới thiệu xác nhận RHB Banking Group và RHB Bank Berhad."
+        }
+      ]
+    },
+    {
+      "id": "dbs",
+      "brand": "DBS",
+      "market": "Singapore / ASEAN",
+      "title_dom_keywords": [
+        "DBS",
+        "DBS Bank",
+        "DBS digibank",
+        "DBS PayLah!",
+        "digibank by DBS",
+        "PT Bank DBS Indonesia"
+      ],
+      "official_root_domains": [
+        "dbs.com.sg",
+        "dbs.com",
+        "dbs.id"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://www.dbs.com.sg/personal/default.page",
+          "supports": "Trang tiêu dùng chính thức DBS Singapore giới thiệu DBS digibank/PayLah! và trụ sở Singapore."
+        },
+        {
+          "url": "https://www.dbs.com/default.page",
+          "supports": "Trang tập đoàn first-party trên dbs.com nhận diện DBS và liên kết các trang dịch vụ/thị trường khu vực."
+        },
+        {
+          "url": "https://www.dbs.com/id/personal",
+          "supports": "Trang DBS Indonesia trên dbs.com nêu PT Bank DBS Indonesia được OJK/Bank Indonesia giám sát và liên kết dịch vụ trên dbs.id."
+        },
+        {
+          "url": "https://www.dbs.id/personal/default.page",
+          "supports": "Trang tiêu dùng DBS Indonesia trên dbs.id giới thiệu digibank, DBS Treasures và các dịch vụ ngân hàng."
+        }
+      ]
+    },
+    {
+      "id": "ocbc",
+      "brand": "OCBC",
+      "market": "Singapore / ASEAN",
+      "title_dom_keywords": [
+        "OCBC",
+        "OCBC Bank",
+        "OCBC Singapore",
+        "OCBC Malaysia",
+        "OCBC Indonesia",
+        "Bank OCBC NISP",
+        "PT Bank OCBC NISP Tbk"
+      ],
+      "official_root_domains": [
+        "ocbc.com",
+        "ocbc.com.my",
+        "ocbc.id"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://www.ocbc.com/personal-banking/",
+          "supports": "Trang Personal Banking nhận diện OCBC Singapore, dịch vụ ngân hàng tiêu dùng và liên kết pháp lý trên ocbc.com."
+        },
+        {
+          "url": "https://www.ocbc.com.my/personal-banking/help-and-support/general",
+          "supports": "Trang hỗ trợ OCBC Malaysia trên ocbc.com.my xác nhận OCBC Bank (Malaysia) Berhad."
+        },
+        {
+          "url": "https://www.ocbc.id/en/hubungi-kami",
+          "supports": "Trang liên hệ OCBC Indonesia trên ocbc.id dùng email @ocbc.id, địa chỉ Jakarta và nêu pháp nhân PT Bank OCBC NISP Tbk."
+        }
+      ]
+    },
+    {
+      "id": "uob",
+      "brand": "UOB",
+      "market": "Singapore / ASEAN",
+      "title_dom_keywords": [
+        "UOB",
+        "United Overseas Bank",
+        "UOB Singapore",
+        "UOB Group",
+        "UOB TMRW"
+      ],
+      "official_root_domains": [
+        "uob.com",
+        "uob.com.sg",
+        "uobgroup.com"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://www.uob.com/",
+          "supports": "Trang chính thức nhận diện UOB, giới thiệu ngân hàng cá nhân/doanh nghiệp và liên kết các trang Singapore/ASEAN."
+        },
+        {
+          "url": "https://www.uob.com.sg/personal/index.page",
+          "supports": "Trang cá nhân UOB Singapore giới thiệu tài khoản, thẻ, vay, đầu tư và UOB TMRW."
+        },
+        {
+          "url": "https://www.uob.com.sg/uobgroup/contact-us/index.page",
+          "supports": "Trang liên hệ nêu dịch vụ khách hàng, pháp nhân United Overseas Bank Limited tại Singapore và xác nhận uob.com.sg."
+        },
+        {
+          "url": "https://www.uobgroup.com/uobgroup/index.page",
+          "supports": "Trang tập đoàn tự nhận UOB là ngân hàng châu Á phục vụ ASEAN và liên kết tới UOB Singapore."
+        },
+        {
+          "url": "https://www.uobgroup.com/investor-relations/contact-us.html",
+          "supports": "Trang quan hệ nhà đầu tư dùng email @uobgroup.com, nêu United Overseas Bank Limited và bản quyền pháp nhân."
+        },
+        {
+          "url": "https://forms.uob.com/sg/apply/account?productId=CURFX",
+          "supports": "Biểu mẫu đăng ký được liên kết từ trang UOB Singapore và tự nhận diện là kênh mở tài khoản với UOB."
+        }
+      ]
+    },
+    {
+      "id": "bca",
+      "brand": "BCA",
+      "market": "Indonesia",
+      "title_dom_keywords": [
+        "BCA",
+        "Bank Central Asia",
+        "Bank BCA",
+        "KlikBCA",
+        "myBCA",
+        "BCA mobile",
+        "Halo BCA"
+      ],
+      "official_root_domains": [
+        "bca.co.id",
+        "klikbca.com"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://www.bca.co.id/",
+          "supports": "Trang chủ BCA nhận diện ngân hàng, thông tin liên hệ/pháp lý và liên kết dịch vụ như myBCA, ibank.klikbca.com."
+        },
+        {
+          "url": "https://www.bca.co.id/id/Individu/layanan/e-banking/KlikBCA",
+          "supports": "Trang sản phẩm BCA mô tả KlikBCA là internet banking của BCA và đưa liên kết đăng nhập tại klikbca.com."
+        },
+        {
+          "url": "https://www.klikbca.com/",
+          "supports": "Trang KlikBCA mang nhận diện BCA, liên kết về bca.co.id và nêu thông tin cấp phép/giám sát ngân hàng."
+        },
+        {
+          "url": "https://mybca.bca.co.id/",
+          "supports": "Trang myBCA dùng nhận diện BCA và liên kết về bca.co.id; hostname là subdomain nên được quy về root bca.co.id."
+        }
+      ]
+    },
+    {
+      "id": "mandiri",
+      "brand": "Bank Mandiri",
+      "market": "Indonesia",
+      "title_dom_keywords": [
+        "Bank Mandiri",
+        "PT Bank Mandiri (Persero) Tbk",
+        "Livin' by Mandiri",
+        "Kopra by Mandiri",
+        "Mandiri Kartu Kredit"
+      ],
+      "official_root_domains": [
+        "bankmandiri.co.id",
+        "mandirikartukredit.com",
+        "koprabymandiri.com",
+        "bmri.id"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://www.bankmandiri.co.id/",
+          "supports": "Trang chủ first-party nhận diện Bank Mandiri, nêu email @bankmandiri.co.id, thông tin cấp phép và liên kết trực tiếp tới mandirikartukredit.com, koprabymandiri.com, bmri.id cùng dịch vụ ESG trên subdomain."
+        },
+        {
+          "url": "https://www.bankmandiri.co.id/kontak",
+          "supports": "Trang liên hệ nêu trụ sở, hotline, email mandiricare@bankmandiri.co.id và tuyên bố được OJK/BI cấp phép, là thành viên LPS."
+        },
+        {
+          "url": "https://www.bankmandiri.co.id/en/profil-perusahaan",
+          "supports": "Hồ sơ công ty first-party xác nhận pháp nhân PT Bank Mandiri (Persero) Tbk và tên gọi Bank Mandiri."
+        },
+        {
+          "url": "https://www.mandirikartukredit.com/",
+          "supports": "Trang Mandiri Kartu Kredit mang nhận diện sản phẩm thẻ Mandiri, lặp lại thông tin pháp nhân/liên hệ Bank Mandiri và bản quyền ngân hàng."
+        },
+        {
+          "url": "https://koprabymandiri.com/",
+          "supports": "Trang Kopra by Mandiri nhận diện nền tảng số Bank Mandiri, dùng email @bankmandiri.co.id và liên kết về bankmandiri.co.id."
+        },
+        {
+          "url": "https://bmri.id/",
+          "supports": "Root bmri.id được mở và chuyển đến nội dung Bank Mandiri; trang Bank Mandiri cũng liên kết trực tiếp tới các URL bmri.id cho tiện ích ngân hàng."
+        }
+      ],
+      "notes": "Các hostname như esg.bankmandiri.co.id được quy về root bankmandiri.co.id. Whitelist không chứng minh một URL con an toàn hay domain chưa bị chiếm quyền."
+    },
+    {
+      "id": "bni",
+      "brand": "BNI",
+      "market": "Indonesia",
+      "title_dom_keywords": [
+        "BNI",
+        "Bank Negara Indonesia",
+        "PT Bank Negara Indonesia (Persero) Tbk",
+        "BNI Mobile Banking",
+        "BNI Call",
+        "BNIdirect"
+      ],
+      "official_root_domains": [
+        "bni.co.id"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://www.bni.co.id/id-id/",
+          "supports": "Trang chủ BNI nhận diện ngân hàng, dịch vụ tiêu dùng/internet banking, địa chỉ trụ sở, bản quyền PT Bank Negara Indonesia (Persero) Tbk và các subdomain dịch vụ cùng root bni.co.id."
+        },
+        {
+          "url": "https://www.bni.co.id/id-id/bantuan-dukungan/kontak-bni",
+          "supports": "Trang liên hệ BNI công bố thông tin trụ sở, corporate secretary, email bnicall@bni.co.id và bản quyền pháp nhân BNI."
+        },
+        {
+          "url": "https://www.bni.co.id/id-id/cx-protection/legal-basis",
+          "supports": "Trang bảo vệ người tiêu dùng/pháp lý xác nhận BNI được OJK và Bank Indonesia cấp phép/giám sát."
+        },
+        {
+          "url": "https://www.bni.co.id/id-id/bnimobilebanking",
+          "supports": "Trang sản phẩm BNI Mobile Banking mô tả dịch vụ và nêu bản quyền pháp nhân PT Bank Negara Indonesia (Persero) Tbk."
+        }
+      ],
+      "notes": "Các hostname như ibank.bni.co.id và direct.bni.co.id là subdomain, quy về bni.co.id."
+    },
+    {
+      "id": "bri",
+      "brand": "BRI (Bank Rakyat Indonesia)",
+      "market": "Indonesia",
+      "title_dom_keywords": [
+        "BRI",
+        "Bank BRI",
+        "Bank Rakyat Indonesia",
+        "PT Bank Rakyat Indonesia (Persero) Tbk",
+        "BRImo"
+      ],
+      "official_root_domains": [
+        "bri.co.id",
+        "ir-bri.com"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://bri.co.id/web/guest/en",
+          "supports": "Trang chủ BRI giới thiệu ngân hàng và liên kết Stock Info tới ir-bri.com, đồng thời liệt kê các dịch vụ BRImo/e-form."
+        },
+        {
+          "url": "https://bri.co.id/web/guest/tentang-bri",
+          "supports": "Trang About BRI xác nhận Bank Rakyat Indonesia (BRI) trên root bri.co.id."
+        },
+        {
+          "url": "https://www.ir-bri.com/",
+          "supports": "Trang Investor Relations nêu Bank Rakyat Indonesia/ pháp nhân PT Bank Rakyat Indonesia (Persero) Tbk, email @bri.co.id và liên kết về bri.co.id; xác nhận ir-bri.com là kênh IR first-party."
+        }
+      ],
+      "notes": "Chỉ giữ root domain đã được website chính thức liên kết/xác nhận."
+    },
+    {
+      "id": "dana",
+      "brand": "DANA",
+      "market": "Indonesia",
+      "title_dom_keywords": [
+        "DANA",
+        "DANA Indonesia",
+        "Dompet Digital",
+        "DANA Enterprise",
+        "DANA Business",
+        "DANA Disbursement"
+      ],
+      "official_root_domains": [
+        "dana.id"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://www.dana.id/",
+          "supports": "Trang chủ first-party nhận diện DANA là ví điện tử/dịch vụ thanh toán và liên kết chính sách/liên hệ trên dana.id."
+        },
+        {
+          "url": "https://www.dana.id/policy",
+          "supports": "Privacy Notice nêu PT Espay Debit Indonesia Koe được gọi chung là DANA, website chính thức www.dana.id và email hỗ trợ @dana.id."
+        },
+        {
+          "url": "https://www.dana.id/business",
+          "supports": "Trang DANA Business giới thiệu các giải pháp doanh nghiệp và xác nhận DANA Indonesia."
+        }
+      ],
+      "notes": "dashboard.dana.id là subdomain nên quy về dana.id."
+    },
+    {
+      "id": "gopay",
+      "brand": "GoPay",
+      "market": "Indonesia",
+      "title_dom_keywords": [
+        "GoPay",
+        "GoPay Indonesia",
+        "GoPay Saldo",
+        "GoPay Later",
+        "GoPay Pinjam",
+        "GoPay Coins"
+      ],
+      "official_root_domains": [
+        "gopay.co.id"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://gopay.co.id/",
+          "supports": "Trang chủ nhận diện GoPay, ví/thanh toán, thông tin hỗ trợ @gopay.co.id và cấp phép/giám sát Bank Indonesia."
+        },
+        {
+          "url": "https://gopay.co.id/tentang-gopay",
+          "supports": "Trang giới thiệu nêu GoPay là ví số thuộc hệ sinh thái GoTo."
+        },
+        {
+          "url": "https://gopay.co.id/support",
+          "supports": "Trang hỗ trợ chính thức xác nhận email, hotline và các tài khoản xã hội GoPay."
+        },
+        {
+          "url": "https://www.gojek.com/en-id/help/gopay/apa-itu-go-pay",
+          "supports": "Trang trợ giúp Gojek xác nhận GoPay là phương thức thanh toán trong ứng dụng Gojek; root thương hiệu GoPay vẫn được xác minh trực tiếp tại gopay.co.id."
+        }
+      ],
+      "notes": "app.gopay.co.id là subdomain, quy về gopay.co.id."
+    },
+    {
+      "id": "bangkokbank",
+      "brand": "Bangkok Bank",
+      "market": "Thailand",
+      "title_dom_keywords": [
+        "Bangkok Bank",
+        "Bangkok Bank Public Company Limited",
+        "Bangkok Bank PCL",
+        "ธนาคารกรุงเทพ",
+        "บมจ.ธนาคารกรุงเทพฯ"
+      ],
+      "official_root_domains": [
+        "bangkokbank.com",
+        "bangkokbanksme.com"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://www.bangkokbank.com/",
+          "supports": "Trang chủ nhận diện Bangkok Bank, dịch vụ ngân hàng và footer gọi đây là Bangkok Bank website."
+        },
+        {
+          "url": "https://www.bangkokbank.com/en/Contact-Us",
+          "supports": "Trang liên hệ nêu pháp nhân Bangkok Bank Public Company Limited, địa chỉ Bangkok và email info@bangkokbank.com."
+        },
+        {
+          "url": "https://www.bangkokbank.com/en/About-Us",
+          "supports": "Trang About Us chính thức mô tả Bangkok Bank và hoạt động của ngân hàng."
+        },
+        {
+          "url": "https://www.bangkokbanksme.com/",
+          "supports": "Trang Bangkok Bank SME tự nhận diện website SME của Bangkok Bank, liên kết về bangkokbank.com và nêu bản quyền pháp nhân ngân hàng."
+        }
+      ],
+      "notes": "Root bangkokbanksme.com được giữ vì có bằng chứng first-party trực tiếp trên trang SME."
+    },
+    {
+      "id": "kasikornbank",
+      "brand": "KBank / Kasikornbank",
+      "market": "Thailand",
+      "title_dom_keywords": [
+        "KBank",
+        "KASIKORNBANK",
+        "Kasikorn Bank",
+        "ธนาคารกสิกรไทย",
+        "K PLUS"
+      ],
+      "official_root_domains": [
+        "kasikornbank.com"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://www.kasikornbank.com/en/personal/pages/home.aspx",
+          "supports": "Trang ngân hàng cá nhân chính thức nhận diện KBank và cookie notice nêu KASIKORNBANK PUBLIC COMPANY LIMITED vận hành website/ứng dụng."
+        },
+        {
+          "url": "https://www.kasikornbank.com/en/contact/pages/contact.aspx",
+          "supports": "Trang liên hệ cung cấp K-Contact Center, văn phòng Bangkok và nhận diện pháp nhân Kasikornbank."
+        },
+        {
+          "url": "https://www.kasikornbank.com/en/about/information/pages/company-background.aspx",
+          "supports": "Trang Company Background xác nhận pháp nhân KASIKORNBANK Public Company Limited và tên viết tắt KBank."
+        }
+      ],
+      "notes": "Không thêm domain khác khi chưa có bằng chứng first-party tương đương."
+    },
+    {
+      "id": "scbth",
+      "brand": "SCB (Siam Commercial Bank)",
+      "market": "Thailand",
+      "title_dom_keywords": [
+        "SCB",
+        "Siam Commercial Bank",
+        "Siam Commercial Bank Public Company Limited",
+        "SCB EASY",
+        "SCB Easy App",
+        "SCB Connect",
+        "ธนาคารไทยพาณิชย์"
+      ],
+      "official_root_domains": [
+        "scb.co.th"
+      ],
+      "verification_status": "partial",
+      "evidence": [
+        {
+          "url": "https://www.scb.co.th/en/about-us",
+          "supports": "Trang About Us chính thức nhận diện Siam Commercial Bank và dịch vụ bán lẻ/doanh nghiệp trên scb.co.th."
+        },
+        {
+          "url": "https://www.scb.co.th/en/personal-banking/contact-scb",
+          "supports": "Trang liên hệ xác nhận Siam Commercial Bank, trụ sở, SCB Call Center và email @scb.co.th."
+        },
+        {
+          "url": "https://www.scb.co.th/en/personal-banking/digital-banking",
+          "supports": "Trang Digital Banking chính thức nêu SCB EASY và chỉ dẫn truy cập www.scbeasy.com; đây là liên kết first-party tới domain liên quan."
+        },
+        {
+          "url": "https://www.scb.co.th/en/personal-banking/top-level-domain",
+          "supports": "Trang chính thức xác nhận Siam Commercial Bank Public Company Limited là registry operator cho TLD .SCB; TLD này không được liệt kê như một root domain cụ thể."
+        },
+        {
+          "url": "https://www.scb.co.th/th/home",
+          "supports": "Trang chủ tiếng Thái chính thức nhận diện ngữ cảnh ngân hàngไทยพาณิชย์ trên scb.co.th."
+        }
+      ],
+      "related_domains_not_added": [
+        {
+          "domain": "scbeasy.com",
+          "status": "first_party_page_references_domain; direct fetch unresolved",
+          "source_url": "https://www.scb.co.th/en/personal-banking/digital-banking",
+          "reason": "SCB’s own digital-banking page directs users to www.scbeasy.com, but the direct fetch did not resolve. It is excluded from official_root_domains pending confirmation; no active DNS/TLS check was run."
+        }
+      ],
+      "notes": "scb.co.th được xác minh first-party. scbeasy.com là domain được trang chính thức liên kết nhưng tình trạng fetch chưa xác minh; giữ trạng thái mục partial."
+    },
+    {
+      "id": "krungthai",
+      "brand": "Krungthai Bank",
+      "market": "Thailand",
+      "title_dom_keywords": [
+        "Krungthai Bank",
+        "Krung Thai Bank",
+        "Krungthai",
+        "กรุงไทย",
+        "ธนาคารกรุงไทย",
+        "Krungthai NEXT",
+        "KTB"
+      ],
+      "official_root_domains": [
+        "krungthai.com",
+        "ktb.co.th"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://krungthai.com/en/content/contact-us/disclaimer",
+          "supports": "Terms of Use identifies Krung Thai Bank PCL and explicitly states that the Bank owns and administers https://krungthai.com."
+        },
+        {
+          "url": "https://krungthai.com/en/content/contact-us",
+          "supports": "Official contact page identifies Krungthai Bank, contact-center/head-office information and @krungthai.com addresses."
+        },
+        {
+          "url": "https://krungthai.com/en/personal",
+          "supports": "Official personal-banking section lists Krungthai consumer products and services."
+        },
+        {
+          "url": "https://krungthai.com/th/about-ktb/KrungthaiApp",
+          "supports": "Official Thai page identifies Krungthai NEXT as the bank’s mobile-banking app."
+        },
+        {
+          "url": "https://www.ktb.co.th/en/content/contact-us",
+          "supports": "First-party contact page on ktb.co.th carries Krungthai Bank contact details and official service links."
+        },
+        {
+          "url": "https://www.ktb.co.th/en/personal",
+          "supports": "First-party consumer banking page on ktb.co.th presents Krungthai products and cross-links to krungthai.com."
+        }
+      ],
+      "notes": "Only registrable roots are listed; linked service subdomains normalize to krungthai.com. Whitelist is not a guarantee against compromise."
+    },
+    {
+      "id": "truemoney",
+      "brand": "TrueMoney",
+      "market": "Thailand / ASEAN",
+      "title_dom_keywords": [
+        "TrueMoney",
+        "ทรูมันนี่",
+        "TrueMoney Wallet",
+        "ทรูมันนี่ วอลเล็ท",
+        "TrueMoney Cambodia",
+        "TrueMoney Malaysia",
+        "TrueMoney Myanmar"
+      ],
+      "official_root_domains": [
+        "truemoney.com",
+        "truemoney.co.id",
+        "truemoney.com.vn",
+        "truemoney.com.kh",
+        "truemoney.com.ph",
+        "truemoney.com.mm",
+        "truemoney.com.my"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://www.truemoney.com/en/terms-conditions/",
+          "supports": "Thailand terms identify True Money Company Limited and TrueMoney Wallet/application services on truemoney.com."
+        },
+        {
+          "url": "https://www.truemoney.com/contact/",
+          "supports": "Thailand contact page identifies TrueMoney Customer Care and the legal entity True Money Company Limited."
+        },
+        {
+          "url": "https://www.truemoney.com/en/",
+          "supports": "Thailand consumer homepage presents TrueMoney wallet/payment services under truemoney.com."
+        },
+        {
+          "url": "https://www.ascendmoneygroup.com/contact-us",
+          "supports": "Official Ascend Money regional-office directory explicitly lists the official country websites truemoney.co.id, truemoney.com.vn, truemoney.com.kh, truemoney.com.ph, truemoney.com.mm and truemoney.com.my alongside operating entities/offices."
+        },
+        {
+          "url": "https://www.truemoney.com.kh/company/contact-us/",
+          "supports": "Official Cambodia contact page identifies TrueMoney Cambodia and uses truemoney.com.kh support/contact channels."
+        },
+        {
+          "url": "https://www.truemoney.com.my/",
+          "supports": "Official Malaysia site identifies True Money Malaysia Sdn Bhd and regulated consumer wallet services on truemoney.com.my."
+        }
+      ],
+      "notes": "Country roots other than Thailand are identified in the official Ascend Money directory; this does not imply every service is available in every country. Root association only; no active security checks."
+    },
+    {
+      "id": "gcash",
+      "brand": "GCash",
+      "market": "Philippines",
+      "title_dom_keywords": [
+        "GCash",
+        "G-Xchange, Inc.",
+        "GXI",
+        "GCash Help Center",
+        "GCash App"
+      ],
+      "official_root_domains": [
+        "gcash.com",
+        "mynt.com.ph"
+      ],
+      "verification_status": "verified",
+      "evidence": [
+        {
+          "url": "https://gcash.com/",
+          "supports": "Official GCash homepage identifies the finance app, states G-Xchange, Inc. is regulated by Bangko Sentral ng Pilipinas, and provides GCash legal/contact content."
+        },
+        {
+          "url": "https://gcash.com/about-us",
+          "supports": "Official About page states GCash is operated by Mynt, identifies G-Xchange, Inc. as wallet operator and a Mynt subsidiary."
+        },
+        {
+          "url": "https://help.gcash.com/hc/en-us",
+          "supports": "Official Help Center is branded GCash, identifies G-Xchange, Inc. and links to the Official GCash Website; help.gcash.com normalizes to gcash.com."
+        },
+        {
+          "url": "https://mynt.com.ph/",
+          "supports": "Official Mynt corporate homepage explicitly calls Mynt the parent company of GCash and says G-Xchange powers the wallet; it links to gcash.com."
+        }
+      ],
+      "notes": "gcash.com is the consumer brand root; mynt.com.ph is the first-party parent-company root tied to GCash. Whitelist is not a guarantee against compromise."
+    }
+  ],
+  "pending_brands": [],
+  "pending_checks": [
+    {
+      "brand": "SCB",
+      "domain": "scbeasy.com",
+      "status": "first_party_referenced; direct_fetch_unresolved",
+      "details": "Official SCB Digital Banking page names www.scbeasy.com, but the direct fetch did not resolve. It is excluded from confirmed roots; no active checks were run."
+    }
+  ],
+  "updated_at": "2026-10-14T07:25:09-07:00",
+  "requested_examples": [
+    {
+      "name": "Maybank2u",
+      "status": "verified",
+      "brand_id": "maybank",
+      "official_root_domains": [
+        "maybank2u.com.my"
+      ],
+      "source_urls": [
+        "https://www.maybank.com/en/contact-us.page",
+        "https://www.maybank2u.com.my/maybank2u/malaysia/en/personal/about_us/contact-us.page"
+      ]
+    },
+    {
+      "name": "CIMB / CIMB Clicks",
+      "status": "official_access_endpoint_confirmed_with_ownership_caveat",
+      "brand_id": "cimb",
+      "verified_root_domains": [
+        "cimb.com",
+        "cimb.com.my",
+        "cimbniaga.co.id",
+        "cimb.com.sg",
+        "cimbthai.com",
+        "cimbbank.com.kh",
+        "cimbbank.com.vn",
+        "cimbbank.com.ph"
+      ],
+      "source_urls": [
+        "https://www.cimb.com.my/en/personal/digital-services/cimb-clicks.html",
+        "https://www.cimb.com.my/en/personal/help-support/faq/cimb-clicks-online-banking/online-registration.html",
+        "https://www.cimb.com.my/en/personal/important-notices/2025/notice-of-amendments-to-the-cimb-online-banking-agreement-clkreg-idtypenum.html"
+      ],
+      "official_root_domains": [
+        "cimbclicks.com.my"
+      ],
+      "verification_caveat": "CIMB official pages and its online-banking agreement designate cimbclicks.com.my as a registration/login endpoint. Independent ownership or operation is not verified; the CIMB Digital Services page also contains a third-party/non-endorsement disclaimer."
+    },
+    {
+      "name": "Vietcombank",
+      "status": "verified",
+      "brand_id": "vietcombank",
+      "official_root_domains": [
+        "vietcombank.com.vn"
+      ],
+      "source_urls": [
+        "https://www.vietcombank.com.vn/vi-VN/Ve-Vietcombank",
+        "https://www.vietcombank.com.vn/"
+      ]
+    },
+    {
+      "name": "Touch 'n Go",
+      "status": "verified",
+      "brand_id": "touchngo",
+      "official_root_domains": [
+        "touchngo.com.my",
+        "tngdigital.com.my"
+      ],
+      "source_urls": [
+        "https://www.touchngo.com.my/ewallet",
+        "https://www.tngdigital.com.my/about-us/"
+      ]
+    }
+  ],
+  "partial_brand_count": 1,
+  "assessed_brand_count": 25,
+  "assessed_coverage_percent": 100,
+  "pending_brand_count": 0,
+  "unresolved_items": [
+    {
+      "brand": "CIMB / CIMB Clicks",
+      "domain": "cimbclicks.com.my",
+      "status": "official_service_endpoint_confirmed; ownership_not_verified",
+      "details": "Official CIMB pages and online-banking agreement direct customers to this registration/login endpoint. A digital-services page also gives a third-party/non-endorsement disclaimer; ownership/control is not claimed."
+    },
+    {
+      "brand": "SCB",
+      "domain": "scbeasy.com",
+      "status": "first_party_referenced; direct_fetch_unresolved",
+      "details": "Official SCB Digital Banking page names www.scbeasy.com, but the direct fetch did not resolve. It is excluded from confirmed roots; no active checks were run."
+    }
+  ],
+  "source_url_count": 115,
+  "official_root_domain_entry_count": 61,
+  "unique_official_root_domain_count": 61,
+  "finalized_at": "2026-10-14T07:21:45-07:00"
+}
